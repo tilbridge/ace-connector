@@ -692,6 +692,8 @@ limitations under the License.
 Apache License 2.0
   constant_time_eq 0.6.2
   rmcp 3.12.1
+  rpassword 7.5.5
+  rtoolbox 0.0.6
 
 Apache License
 Version 2.0, January 2004

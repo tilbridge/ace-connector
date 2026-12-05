@@ -24,11 +24,20 @@ For your first review, follow the [job folder guide](#review-a-translation-from-
 
 If ACE says it cannot read the file, check that the folder is attached and name the file within it, such as `Originals/Specs.docx`. If the chat used its own document tools, say “Use ACE” and retry.
 
-## Claude Code and client permissions
+## Connect a Mac for hosted work
 
-Unzip **ace-connector-macos.zip** for the universal executable and its notices. Place it on your PATH and make it executable. Register it with `claude mcp add --transport stdio ace -- ace-connector serve`. For hosted work, supply ACE_SERVICE_URL=https://ace.tilbridge.com, ACE_INSTALLATION_TOKEN and ACE_CONNECTOR_DIR through the launching environment. Desktop uses the directory `~/Library/Application Support/ACE`. Use your installation credential only.
+For the internal pilot, the agency operator uses the **ace-connector-macos.zip** download from the same build as the installed plugins. Unzip it, open Terminal in the extracted folder and run:
 
-For a manual installation, the agency operator runs `ace-connector permissions CLIENT_ID --send true --show true` with the same environment and directory as the host. Your agency provides the client ID. Sending permits row data to go to ACE. Showing permits client guidance to appear in chat.
+```sh
+./ace-connector connect
+./ace-connector permissions CLIENT_ID --send true --show true
+```
+
+Enter the installation token at the hidden prompt. The operator supplies the actual client ID. After connecting, **quit and reopen Claude or Codex** (both if both were open). Both plugins under the same macOS user account read the same installation. The free tools also work when signed out. Sending permits row data to go to ACE. Showing permits client guidance to appear in chat.
+
+The default service is `https://ace.tilbridge.com`. The origin and token are saved together in `~/Library/Application Support/ACE/installation.json`, accessible to that user. Processes running as that user may read it. Jobs, permissions and delivery journals remain in the existing per-installation subdirectory, outside plugin caches. An upgrade keeps them. To sign out locally, remove only `installation.json`, clear any explicitly configured installation token and restart the hosts. Your agency can revoke the installation centrally.
+
+For manual Claude Code setup, place the executable on your PATH and register it with `claude mcp add --transport stdio ace -- ace-connector serve`. For custom setups, `ACE_CONNECTOR_DIR` and `ACE_SERVICE_URL` override the defaults. A non-empty `ACE_INSTALLATION_TOKEN` takes precedence over the saved file. A saved credential is sent only to its recorded service origin.
 
 ## Install in ChatGPT desktop (Codex) and Codex CLI
 
@@ -47,6 +56,6 @@ args = ["serve"]
 env_vars = ["ACE_SERVICE_URL", "ACE_CONNECTOR_DIR", "ACE_INSTALLATION_TOKEN"]
 ```
 
-For free tools, leave the three variables unset. For hosted use, your agency supplies them in the environment of the process launching Codex. Keep the credential out of the TOML file. A desktop app launched from Finder may have a different environment from your shell. Restart the host and check the ACE tools in MCP settings or with `/mcp` in the CLI. Codex usage follows your account plan. This local setup requires a host on the Mac. [OpenAI MCP setup](https://learn.chatgpt.com/docs/extend/mcp)
+On macOS the saved installation works without these variables. Without a saved credential or an environment token, only the free tools appear. Keep the credential out of the TOML file. A desktop app launched from Finder may have a different environment from your shell. Restart the host and check the ACE tools in MCP settings or with `/mcp` in the CLI. Codex usage follows your account plan. This local setup requires a host on the Mac. [OpenAI MCP setup](https://learn.chatgpt.com/docs/extend/mcp)
 
 DOCX bytes stay on your machine. Hosted work can send row text, submitted targets, hashes and approved evidence. Your chat provider can receive the content shown in chat. [Pilot retention schedule](https://ace.tilbridge.com/retention.txt)
