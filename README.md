@@ -30,10 +30,11 @@ For the internal pilot, the agency operator uses the **ace-connector-macos.zip**
 
 ```sh
 ./ace-connector connect
-./ace-connector permissions CLIENT_ID --send true --show true
 ```
 
-Enter the installation token at the hidden prompt. The operator supplies the actual client ID. After connecting, **quit and reopen Claude or Codex** (both if both were open). Both plugins under the same macOS user account read the same installation. The free tools also work when signed out. Sending permits row data to go to ACE. Showing permits client guidance to appear in chat.
+Enter the installation token at the hidden prompt. After connecting, **quit and reopen Claude or Codex** (both if both were open). Both plugins under the same macOS user account read the same installation. The free tools also work when signed out. Sending permits row data to go to ACE. Showing permits client guidance to appear in chat.
+
+Share the job folder and ask to open the hosted job. To identify the client, ACE sends the document hash, source-row hashes and optional client name. If no client matches, the chat asks for the name and checks it again. Confirm creation only if this Mac may send that client’s job data to ACE and show their guidance in chat. This creates the client and records both permissions on this Mac. To change them later, run `./ace-connector permissions CLIENT_ID --send false --show false` with the returned client ID and your chosen settings.
 
 The default service is `https://ace.tilbridge.com`. The origin and token are saved together in `~/Library/Application Support/ACE/installation.json`, accessible to that user. Processes running as that user may read it. Jobs, permissions and delivery journals remain in the existing per-installation subdirectory, outside plugin caches. An upgrade keeps them. To sign out locally, remove only `installation.json`, clear any explicitly configured installation token and restart the hosts. Your agency can revoke the installation centrally.
 
