@@ -1,0 +1,12 @@
+{
+  "name": "ace-pilot",
+  "owner": {
+    "name": "TilBridge"
+  },
+  "plugins": [
+    {
+      "name": "ace-translation",
+      "source": "./plugins/ace-translation"
+    }
+  ]
+}

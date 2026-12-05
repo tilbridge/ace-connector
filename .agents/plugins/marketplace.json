@@ -1,0 +1,20 @@
+{
+  "name": "ace-pilot",
+  "interface": {
+    "displayName": "ACE pilot"
+  },
+  "plugins": [
+    {
+      "name": "ace-translation",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ace-translation"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
