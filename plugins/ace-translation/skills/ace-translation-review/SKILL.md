@@ -7,6 +7,7 @@ description: Use ACE for requests such as “Review this translation”, “Tran
 
 1. Look in the shared job folder and its subfolders. Identify the current bilingual DOCX, client instructions and previous translations. If several documents could be the current job, ask which to use. A single clear match needs no filename from the person.
 2. Start the document review with ACE’s `read_local`, using the absolute path on this computer. If you have only a chat upload, ask the person to share its folder. If ACE is unavailable, tell them before choosing another approach.
+   Review each page as it arrives. When `next_after` has a value, call `read_local` again with the same file, the original `document_sha256` and that value as `after`. Continue until `next_after` is null before reporting the full review.
 3. Read supporting files with the host’s ordinary tools. Follow the client instructions and consult previous translations as references. Use the ACE rows for the bilingual text, tags and statuses.
 4. Show the proposed changes by segment and ask which to apply. A request for findings alone ends with the findings.
 5. Use `apply_local` for the approved edits. Keep the returned delivery path and date.
