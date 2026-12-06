@@ -12,5 +12,5 @@ description: Use ACE for requests such as “Review this translation”, “Tran
 3. Read supporting files with the host’s ordinary tools. Follow the client instructions and consult previous translations as references. Use the ACE rows for the bilingual text, tags and statuses.
 4. Show the proposed changes by segment and ask which to apply. A request for findings alone ends with the findings.
    Ask about choosing or creating a client only if the person asks to keep corrections or guidance for future jobs. A request to save the reviewed DOCX is a local delivery.
-5. Use `apply_local` for the approved edits. Keep the returned delivery path and date.
-6. Call `verify_local` on that delivery with the same original, document hash, row edits and date. If verification fails, report the error. On success, give the person the delivery path and a summary of the edits. This completes the file check; a separate audit is only needed if the person requests one.
+5. Use `apply_local` for the approved edits. Keep the returned delivery path and date. Keep the full list of approved row keys and targets even if a retry applies a subset.
+6. Call `verify_local` on that delivery with the same original, document hash, row edits and date. If verification fails, report the error. On success, give the person the delivery path, the changed-row count returned by `verify_local` (`changed_rows`), and a summary of the edits. If any approved row was not applied, name it in the report. This completes the file check; a separate audit is only needed if the person requests one.
