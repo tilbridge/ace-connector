@@ -1,6 +1,6 @@
 # ACE Connector
 
-Open a bilingual DOCX locally, apply submitted edits and verify the delivered file. The free plugin includes the review skill and three tools: `read_local`, `apply_local` and `verify_local`. These work without an ACE account or subscription. Hosted tools use an installation credential issued by your agency.
+Open a bilingual DOCX locally, apply submitted edits and verify the delivered file. The free plugin includes the review skill and five tools: `read_local`, `apply_local`, `verify_local`, `save_working_brief` and `read_working_brief`. These work without an ACE account or subscription. Hosted tools use an installation credential issued by your agency.
 
 The [pilot licence](LICENSE) covers the plugin. The installed plugin folder and downloads include the third-party notices.
 
@@ -22,7 +22,7 @@ For your first review, follow the [job folder guide](#review-a-translation-from-
 
 If ACE says it cannot read the file, check that the folder is attached and name the file within it, such as `Originals/Specs.docx`. If the chat used its own document tools, say “Use ACE” and retry.
 
-With a hosted connection, the client brief also lists near matches for segments without an exact approved translation: similar approved segments, with what changed in the source, and approved phrases that occur inside a segment. You can also ask to search the client's approved translations for a word or phrase, in the source or the target. ACE does not keep your search terms.
+With a hosted connection, the client brief also lists near matches for segments without an exact approved translation: similar approved segments, with what changed in the source. You can also ask to search the client's approved translations for a word or phrase, in the source or the target. ACE does not keep your search terms.
 
 When you ask ACE to remember client guidance, ACE retains the instruction, your quoted confirmation, any example or required term, and the job and any referenced comparison and row. ACE also retains the exact client email or message excerpt you paste as evidence for a saved instruction. Later briefs serve the guidance for that client and language direction.
 
