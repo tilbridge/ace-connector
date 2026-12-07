@@ -1,6 +1,6 @@
 # ACE Connector
 
-Open a bilingual DOCX locally, apply submitted edits and verify the delivered file. The free plugin includes the review skill and five tools: `read_local`, `apply_local`, `verify_local`, `save_working_brief` and `read_working_brief`. These work without an ACE account or subscription. Hosted tools use an installation credential issued by your agency.
+Open a bilingual DOCX locally, apply submitted edits and verify the delivered file. The free plugin includes the review skill and six tools: `read_local`, `apply_local`, `verify_local`, `save_working_brief`, `read_working_brief` and `save_edits`. These work without an ACE account or subscription. Hosted tools use an installation credential issued by your agency.
 
 The [pilot licence](LICENSE) covers the plugin. The installed plugin folder and downloads include the third-party notices.
 
