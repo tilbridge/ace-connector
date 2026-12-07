@@ -1,6 +1,6 @@
 {
   "name": "ace-translation",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "description": "Review bilingual Word documents in a shared local job folder with ACE.",
   "author": {"name": "TilBridge"},
   "license": "LicenseRef-ACE-Pilot"
