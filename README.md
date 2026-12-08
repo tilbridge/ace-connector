@@ -30,13 +30,11 @@ When you ask ACE to remember client guidance, ACE retains the instruction, your 
 
 ## Connect a Mac for hosted work
 
-For the internal pilot, the agency operator uses the **ace-connector-macos.zip** download from the same build as the installed plugins. Unzip it, open Terminal in the extracted folder and run:
+In Claude or ChatGPT, ask “Open ACE settings.” ACE opens a page in your browser. Paste the installation token from your agency there, not in the chat, and select **Connect**. ACE checks the token and saves it only if the service accepts it. Then **quit and reopen Claude or ChatGPT** (both if both were open): neither app picks up new tools while running. Both plugins under the same macOS user account read the same installation. Once connected, you can close the page; it also stops when you quit the app, and after 30 minutes without use. To open it again, ask the chat “Open ACE settings.”
 
-```sh
-./ace-connector connect
-```
+To connect from a terminal instead, use the **ace-connector-macos.zip** download from the same build as the installed plugins. Unzip it, open Terminal in the extracted folder, run `./ace-connector connect` and enter the token at the hidden prompt.
 
-Enter the installation token at the hidden prompt. After connecting, **quit and reopen Claude or Codex** (both if both were open). Both plugins under the same macOS user account read the same installation. The free tools also work when signed out. Sending permits row data to go to ACE. Showing permits client guidance to appear in chat.
+A new token starts with no client permissions on this Mac. To use existing clients with it, grant send and show permissions again with the `permissions` command below. Jobs and delivery records stay with the previous connection. If ACE can't be reached, the paid tools stay listed and report the outage; if the service refuses this Mac's token, the chat offers to open ACE settings. The free tools also work when signed out. Sending permits row data to go to ACE. Showing permits client guidance to appear in chat.
 
 Share the job folder and ask to review the translation. To identify the client, ACE sends the document hash, source-row hashes and optional client name. The review continues if there is no match. When you ask to keep the verified work for a client, the chat checks the client name. Confirm creation only if this Mac may send that client’s job data to ACE and show their guidance in chat. This creates the client and records both permissions on this Mac. To change them later, run `./ace-connector permissions CLIENT_ID --send false --show false` with the returned client ID and your chosen settings.
 
