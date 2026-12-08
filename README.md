@@ -24,6 +24,8 @@ If ACE says it cannot read the file, check that the folder is attached and name 
 
 With a hosted connection, the client brief also lists near matches for segments without an exact approved translation: similar approved segments, with what changed in the source. You can also ask to search the client's approved translations for a word or phrase, in the source or the target. ACE does not keep your search terms.
 
+When you approve a correction of the client's approved translations, ACE retains the text replaced, its replacement, the pairs you left out, your exact words and each corrected translation. The approved originals stay in the history. A preview alone keeps nothing.
+
 When you ask ACE to remember client guidance, ACE retains the instruction, your quoted confirmation, any example or required term, and the job and any referenced comparison and row. ACE also retains the exact client email or message excerpt you paste as evidence for a saved instruction. Later briefs serve the guidance for that client and language direction.
 
 ## Connect a Mac for hosted work
