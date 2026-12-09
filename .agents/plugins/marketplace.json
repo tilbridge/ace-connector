@@ -1,7 +1,7 @@
 {
-  "name": "ace-pilot",
+  "name": "tilbridge",
   "interface": {
-    "displayName": "ACE pilot"
+    "displayName": "TilBridge"
   },
   "plugins": [
     {

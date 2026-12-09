@@ -1,66 +1,222 @@
-# ACE Connector
+# TilBridge ACE
 
-Open a bilingual DOCX locally, apply submitted edits and verify the delivered file. The free plugin includes the review skill and six tools: `read_local`, `apply_local`, `verify_local`, `save_working_brief`, `read_working_brief` and `save_edits`. These work without an ACE account or subscription. Hosted tools use an installation credential issued by your agency.
+ACE reviews, translates and post-edits bilingual Word files exported from memoQ, Trados, TilBridge and Phrase, inside Claude or ChatGPT on your computer. The chat proposes the edits, and ACE reads, writes and checks the file, so your CAT tool imports it back with only your approved changes.
 
-The [pilot licence](LICENSE) covers the plugin. The installed plugin folder and downloads include the third-party notices.
+- **Free, with no account:** review a bilingual file, apply your approved edits and verify the delivered copy. Your Word files stay on your computer.
+- **With a connection from your agency:** ACE also keeps each client's instructions, terminology and approved translations, and brings them into every new job for that client.
 
-## Install in Claude Desktop on macOS
+ACE is one plugin, **ace-translation** (shown as **TilBridge ACE**), for macOS and Windows in both apps.
 
-For free translation review, open **Customize → Plugins**, add a marketplace from a repository, and enter `tilbridge/ace-connector`. Select **ace-translation** and install it. The plugin includes the local connector and the review skill. You can also upload the Claude plugin ZIP in **Customize → Plugins**. Both Intel and Apple Silicon Macs use the same plugin.
+**Contents:** [Before you start](#before-you-start) · [Install](#install) · [Keep ACE up to date](#keep-ace-up-to-date) · [Review a translation](#review-a-translation) · [Connect for hosted work](#connect-for-hosted-work) · [What ACE can do](#what-ace-can-do) · [Your data](#your-data) · [If ACE doesn't respond](#if-ace-doesnt-respond) · [Terminal and manual setup](#terminal-and-manual-setup) · [Licence](#licence-and-notices)
 
-For your first review, follow the [job folder guide](#review-a-translation-from-a-job-folder).
+## Before you start
 
-## Review a translation from a job folder
+- **A computer:** a Mac (Apple Silicon or Intel), or a Windows 11 PC (64-bit Intel or AMD).
+- **A chat app:** the latest Claude desktop app or the latest ChatGPT desktop app. Update the app before installing or updating ACE.
+- **For hosted work:** an installation token from your agency. Free review needs no token.
 
-1. Create one folder for the job. Keep the bilingual DOCX and any references you want Claude to consult inside it. Use subfolders if helpful, for example `Originals/` for incoming files, `References/` for a glossary or brief, and `Deliveries/` for edited copies.
-2. In Claude Desktop, choose **+ → Add folder** and select the job folder. Attaching an individual DOCX uploads a copy to the chat. Adding the folder lets Claude give ACE the location of the original on your Mac.
-3. With the plugin installed, type “Review this translation.” Leave the filename blank when the folder contains one bilingual DOCX. If several files match, choose the one to review. You can also name files and references explicitly:
+## Install
+
+Install ACE from the TilBridge marketplace, `tilbridge/ace-connector`. The app then updates ACE together with the marketplace. Add the marketplace in the app's plugin settings or with a command, whichever your app offers.
+
+### Claude
+
+1. In the Claude desktop app, open **Customize → Plugins**.
+2. Select **Add → Add marketplace** and enter `tilbridge/ace-connector`.
+3. Select **ace-translation** from the TilBridge marketplace and add it.
+4. Open the TilBridge marketplace and turn on **Sync automatically**, so ACE stays up to date. Otherwise ACE stays at the version you installed.
+5. Quit Claude completely and open it again.
+
+Claude installs plugins on your account, so ACE also appears on your other computers where you are signed in to Claude, Macs and Windows PCs alike.
+
+**Claude Code, from a terminal.** Plugins installed from the Claude Code command line aren't added to your Claude account ([Anthropic's plugin guide](https://claude.com/docs/plugins/overview)), so use the steps above to install ACE on your account.
+
+```sh
+claude plugin marketplace add tilbridge/ace-connector
+claude plugin install ace-translation@tilbridge
+```
+
+### ChatGPT
+
+1. In the ChatGPT desktop app, open **Plugins** and add the marketplace `tilbridge/ace-connector`, or run this in a terminal:
+
+   ```sh
+   codex plugin marketplace add tilbridge/ace-connector
+   ```
+
+2. Install **ace-translation** from the TilBridge marketplace in **Plugins**, or run:
+
+   ```sh
+   codex plugin add ace-translation@tilbridge
+   ```
+
+3. Quit ChatGPT completely and open it again.
+
+**If your company uses ChatGPT Business or Enterprise,** your workspace administrator can import the `tilbridge/ace-connector` marketplace for everyone. ChatGPT then installs and updates ACE from it.
+
+### Without the marketplace
+
+If you can't add a marketplace, download the ZIP for your app from the [latest release](https://github.com/tilbridge/ace-connector/releases): **ace-claude.zip** or **ace-openai.zip**. In Claude, upload it under **Customize → Plugins → Add → Upload plugin**; in ChatGPT, under **Plugins → Add**. Then install **ace-translation** and restart the app.
+
+An uploaded plugin shows your name as its developer, and ChatGPT shows it with a generic icon; it is still ACE. The upload is kept on your account, so it also appears on your other computers. It never updates itself (see [Keep ACE up to date](#keep-ace-up-to-date)).
+
+### The first time you use ACE
+
+The app asks for your permission the first time ACE does something new: to run ACE's tools, to read the job folder you share, or to open ACE settings in the browser. Allow these; ACE needs them to work. A fresh install on another computer asks again.
+
+On the plugin's page, check that the **Ace Translation Review** skill is turned on. It tells the chat to use ACE for bilingual files. A new install turns it on, but if you turned it off earlier, the app remembers that choice even after you reinstall ACE.
+
+## Keep ACE up to date
+
+The [releases page](https://github.com/tilbridge/ace-connector/releases) lists what each version changed. After any update, **quit and reopen the chat app**: apps load plugins only when they start. The plugin's page shows the installed version.
+
+### Installed from the marketplace
+
+Nothing to uninstall or download: update the marketplace and ACE updates with it.
+
+- **Claude:** in **Customize → Plugins**, open the TilBridge marketplace and select **Check for updates**, then select **Update** on ACE. With **Sync automatically** on, the marketplace refreshes by itself. Updates reach every computer on your Claude account. In Claude Code, run `claude plugin update ace-translation@tilbridge`.
+- **ChatGPT:** updating the TilBridge marketplace updates ACE. From a terminal, that is `codex plugin marketplace upgrade tilbridge`. A marketplace your administrator imported syncs daily, and your administrator can also select **Sync now**.
+
+### Uploaded as a ZIP
+
+An uploaded plugin never updates itself. When a new version is released, download the new ZIP (**ace-claude.zip** or **ace-openai.zip**). Uninstall ACE in the app's plugin settings, then upload and install the new ZIP. Your connection, clients and saved work are stored on your computer, not in the plugin, so they are kept.
+
+## Review a translation
+
+1. **Make a job folder.** Put the bilingual DOCX and any references in one folder. Subfolders help, for example `Originals/` for incoming files, `References/` for a glossary or brief, and `Deliveries/` for edited copies.
+2. **Share the folder with the chat.**
+   - In Claude, choose **+ → Add folder** and select the job folder.
+   - In ChatGPT, switch to **Codex** and select the job folder.
+
+   Attaching a single DOCX uploads a copy, and ACE then can't work on your file. Share the folder instead.
+3. **Ask:** “Review this translation.” If the folder holds one bilingual DOCX, you don't need to name it. You can also be specific:
 
    > Use ACE to review the Kazakh translation in Originals/Specs.docx. Consult References/Glossary.xlsx for terminology. Show me the proposed edits before changing anything.
 
-4. Select the edits you want, then ask: “Use ACE to apply my selections, save the copy under Deliveries, and verify it.” Claude should show **ACE Connector: Apply local** and **Verify local**. Use the exact delivery path returned by ACE when importing into your CAT tool. The delivered file keeps the original filename.
+4. **Approve and deliver.** Choose the edits you want, then ask: “Apply my selections, save the copy under Deliveries, and verify it.” ACE writes the delivery and checks it against the original. The delivered file keeps the original filename. Import it into your CAT tool from the path ACE gives you.
 
-If ACE says it cannot read the file, check that the folder is attached and name the file within it, such as `Originals/Specs.docx`. If the chat used its own document tools, say “Use ACE” and retry.
+Long files are worked through in batches, and ACE saves progress after each one. If you stop or the chat is interrupted, open the file again later, in the same app or the other one, and ACE offers to continue where you left off.
 
-With a hosted connection, the client brief also lists near matches for segments without an exact approved translation: similar approved segments, with what changed in the source. You can also ask to search the client's approved translations for a word or phrase, in the source or the target. ACE does not keep your search terms.
+## Connect for hosted work
 
-When you approve a correction of the client's approved translations, ACE retains the text replaced, its replacement, the pairs you left out, your exact words and each corrected translation. The approved originals stay in the history. A preview alone keeps nothing.
+Hosted work needs an installation token from your agency. Connect each computer once.
 
-When you ask ACE to remember client guidance, ACE retains the instruction, your quoted confirmation, any example or required term, and the job and any referenced comparison and row. ACE also retains the exact client email or message excerpt you paste as evidence for a saved instruction. Later briefs serve the guidance for that client and language direction.
+1. In the chat, ask “Open ACE settings.” Settings open in the app's browser pane beside the chat. If the chat gives you a link instead, paste it into that pane's address bar; a link works once, within two minutes.
+2. Select **Connect this computer in your browser**. Your regular browser opens the sign-in page.
+3. Paste the token there, not in the chat, and select **Connect**. ACE checks the token with the service and saves it only if the service accepts it.
+4. **Quit and reopen Claude and ChatGPT**, both if both are open. The hosted tools appear after the restart.
 
-## Connect a Mac for hosted work
+Claude and ChatGPT on the same computer and user account share one connection: connecting in one app connects the other.
 
-In Claude or ChatGPT, ask “Open ACE settings.” In ChatGPT’s Codex mode, ACE settings open beside the chat. In Claude Desktop, the chat gives you a link: paste it into the browser pane beside the chat. The link works once, within two minutes. The panel shows whether this Mac is connected. Select **Connect this Mac in your browser** to open the sign-in page in your regular browser. Paste the installation token from your agency there, not in the chat or the panel, and select **Connect**. ACE checks the token and saves it only if the service accepts it. Then **quit and reopen Claude or ChatGPT** (both if both were open): neither app picks up new tools while running. Both plugins under the same macOS user account read the same installation. Once connected, you can close both pages; they also stop when you quit the app, and after 30 minutes without use. To open them again, ask the chat “Open ACE settings.”
+Once connected, you can close the settings pages. They also stop when you quit the app, or after 30 minutes without use. To open them again, ask “Open ACE settings.”
 
-To connect from a terminal instead, use the **ace-connector-macos.zip** download from the same build as the installed plugins. Unzip it, open Terminal in the extracted folder, run `./ace-connector connect` and enter the token at the hidden prompt.
+### Clients and permissions
 
-A new token starts with no client permissions on this Mac. To use existing clients with it, grant send and show permissions again with the `permissions` command below. Jobs and delivery records stay with the previous connection. If ACE can't be reached, the paid tools stay listed and report the outage; if the service refuses this Mac's token, the chat offers to open ACE settings. The free tools also work when signed out. Sending permits row data to go to ACE. Showing permits client guidance to appear in chat.
+When you ask to keep the verified work for a client, the chat checks the client's name. If the client is new, confirm creating it only if this computer may send that client's job data to ACE and show their guidance in chat. Confirming creates the client and records both permissions on this computer.
 
-Share the job folder and ask to review the translation. To identify the client, ACE sends the document hash, source-row hashes and optional client name. The review continues if there is no match. When you ask to keep the verified work for a client, the chat checks the client name. Confirm creation only if this Mac may send that client’s job data to ACE and show their guidance in chat. This creates the client and records both permissions on this Mac. To change them later, run `./ace-connector permissions CLIENT_ID --send false --show false` with the returned client ID and your chosen settings.
+A new token starts with no client permissions on this computer, and jobs and delivery records stay with the previous connection. To use existing clients again, or to change permissions later, use the [`permissions` command](#terminal-and-manual-setup).
 
-The default service is `https://ace.tilbridge.com`. The origin and token are saved together in `~/Library/Application Support/ACE/installation.json`, accessible to that user. Processes running as that user may read it. Jobs, permissions and delivery journals remain in the existing per-installation subdirectory, outside plugin caches. An upgrade keeps them. To sign out locally, remove only `installation.json`, clear any explicitly configured installation token and restart the hosts. Your agency can revoke the installation centrally.
+## What ACE can do
 
-For manual Claude Code setup, place the executable on your PATH and register it with `claude mcp add --transport stdio ace -- ace-connector serve`. For custom setups, `ACE_CONNECTOR_DIR` and `ACE_SERVICE_URL` override the defaults. A non-empty `ACE_INSTALLATION_TOKEN` takes precedence over the saved file. A saved credential is sent only to its recorded service origin.
+You don't call tools yourself: ask in plain words and the chat chooses the tool. The examples show typical requests.
 
-## Install in ChatGPT desktop (Codex) and Codex CLI
+### Free tools, no account needed
 
-For a pilot install without a terminal, upload the OpenAI plugin ZIP under **Plugins → Add**, then install **ace-translation**. In **Codex mode**, select the local job folder and ask “Review this translation.” The regular ChatGPT chat tested on macOS offered file attachments but no local folder picker.
+| Tool | What it does | Ask, for example |
+|---|---|---|
+| `read_local` | Reads the bilingual DOCX: languages, segments, tags and statuses, page by page. | “Review this translation” |
+| `save_working_brief` | Saves the chat's working notes for this file: what to translate or leave, terms and their basis, style and open points. | (used automatically) |
+| `read_working_brief` | Reads those notes back after a break, in a long conversation or in the other app. | “Continue the review” |
+| `save_edits` | Saves each batch of edits on your computer and tracks which rows are done. | (used automatically) |
+| `apply_local` | Writes your approved edits into a delivery copy of the original file. | “Apply my selections” |
+| `verify_local` | Checks the delivery against the original and the approved edits. | “Verify it” |
+| `open_dashboard` | Opens ACE settings beside the chat, to connect this computer or change its token. | “Open ACE settings” |
+| `save_diagnostics` | Saves a text file of ACE's recent errors to your Downloads folder for support. | “Save ACE diagnostics” |
 
-For a shared marketplace, your administrator can configure the source for your team. To register it yourself, run `codex plugin marketplace add tilbridge/ace-connector`. Restart Codex, select the marketplace in the Plugins Directory and install **ace-translation**.
+### Hosted tools, with a connection
 
-### Manual server setup
+| Tool | What it does | Ask, for example |
+|---|---|---|
+| `open_job` | Finds the client for this file and opens a job, so the client's guidance applies. | “Review this translation for Acme” |
+| `create_client` | Creates a client after you confirm its name and the permissions for this computer. | “Keep this for a new client, Acme” |
+| `gather_brief` | Brings the client's instructions, terms, approved translations and near matches into the job. | (used automatically) |
+| `keep_for_client` | Keeps the verified delivery as the client's record of the job. | “Keep the delivery for the client” |
+| `approve_final` | Saves a kept delivery, or a compared reviewer return, to the client's translation memory. | “Approve these translations into the TM” |
+| `compare_revision` | Compares a reviewer's returned memoQ Word file with your delivery and lists each change. | “Compare the reviewer's return” |
+| `save_knowledge` | Remembers a client instruction you confirm, for every later job. | “Remember: Acme always writes ‘e-mail’” |
+| `retire_knowledge` | Stops using one of the client's instructions. | “Stop applying the e-mail rule” |
+| `search_concordance` | Searches the client's approved translations for a word or phrase, in the source or the target. | “How did we translate ‘warranty’ before?” |
+| `preview_tm_correction` | Shows which approved translations a correction would change, before you decide. | “Replace ‘Acme Ltd’ with ‘Acme LLP’ in the TM” |
+| `correct_tm` | Applies the correction you approved after the preview. | “Yes, apply it except the second one” |
 
-Unzip **ace-connector-macos.zip** to obtain the **ace-connector** executable, place it in a folder you control and run `chmod +x /absolute/path/to/ace-connector` with its actual path. In the desktop app’s Codex settings, open **MCP servers** and add a local STDIO server with that executable as the command and `serve` as its argument. The CLI, desktop Codex and IDE extension share the user configuration. To configure them once, use this entry in `~/.codex/config.toml` and replace the example path:
+## Your data
 
-```toml
-[mcp_servers.ace]
-command = "/absolute/path/to/ace-connector"
-args = ["serve"]
-env_vars = ["ACE_SERVICE_URL", "ACE_CONNECTOR_DIR", "ACE_INSTALLATION_TOKEN"]
-```
+- **Your Word files stay on your computer.** ACE reads and writes them locally.
+- **Your chat provider** (Anthropic or OpenAI) receives what appears in the chat, as with any conversation.
+- **Finding the client:** ACE sends the document's fingerprint, fingerprints of its source rows and the client name, if you gave one. The review continues if nothing matches.
+- **Keeping a delivery:** with the client's send permission, ACE sends the source and target of every row, including unchanged rows, and records a receipt for the file you saved.
+- **Findings when keeping:** ACE reports all outstanding findings together. If an omission is intentional and the finding allows it, explain your decision in chat; one reply can cover several findings with the same reason. For a blocking finding, correct the row, apply and verify again, then ask to keep the corrected delivery.
+- **Approving into translation memory:** ACE reads the kept copy on your computer and records your exact words, the file fingerprint, and the source and final target of every unprotected row with text on both sides, including unchanged translations. The receipt reports how many pairs it imported. A later job for that client can then receive an approved translation when the source matches and the languages are compatible. After comparing a reviewer's return, you can say “Use this reviewed version for the client's translation memory”; earlier pairs for changed rows stay in the approval history.
+- **Client guidance:** when you ask ACE to remember an instruction, it keeps the instruction, your quoted confirmation, any example or required term, the job, and any client email or message excerpt you paste as evidence.
+- **Translation memory corrections:** ACE keeps the text replaced, its replacement, the pairs you left out, your exact words and each corrected translation; the originals stay in the history. A preview alone keeps nothing.
+- **Searches:** ACE does not keep your concordance search terms.
+- **Diagnostics** never contain document text, file names, client names or your token, and nothing is sent automatically.
 
-On macOS the saved installation works without these variables. Without a saved credential or an environment token, only the free tools appear. Keep the credential out of the TOML file. A desktop app launched from Finder may have a different environment from your shell. Restart the host and check the ACE tools in MCP settings or with `/mcp` in the CLI. Codex usage follows your account plan. This local setup requires a host on the Mac. [OpenAI MCP setup](https://learn.chatgpt.com/docs/extend/mcp)
+How long the service keeps each kind of record: [retention schedule](https://ace.tilbridge.com/retention.txt).
 
-DOCX bytes stay on your machine. When you ask to keep a verified delivery for a client, the connector sends the source and target of every row, including unchanged rows, under that client’s send permission. ACE records a receipt for the file you already saved. ACE reports outstanding findings together. If an omission is intentional and the finding allows confirmation, explain your decision in chat. One reply can confirm several findings. If different findings have different reasons, confirm them separately. The connector records your words in its local delivery journal and retries the same verified delivery. For a blocking finding, correct the affected row, apply and verify the edit, then ask to keep the corrected delivery. Your chat provider can receive the content shown in chat. [Pilot retention schedule](https://ace.tilbridge.com/retention.txt)
+## If ACE doesn't respond
 
-After keeping a delivery, say “Save this final translation to this client’s translation memory” if you want its translations reused. ACE reads the kept copy on your Mac and records your exact approval, the file hash, and the source and final target of every unprotected row with text on both sides, including unchanged translations. The approval receipt reports the number of pairs imported. A later job for that client can receive an approved translation when its source matches and the languages are compatible. After comparing a reviewer return, you can say “Use this reviewed version for the client’s translation memory.” Its receipt names the reviewed file and counts newly imported pairs. Earlier pairs for changed rows stay in the approval history. Unchanged pairs and alternatives from other jobs remain available.
+**First, quit the chat app completely and open it again.** Use **Quit** from the app's menu; closing the window can leave the app running. This fixes most problems, especially after installing, updating or connecting.
+
+**The chat reads the Word file itself, or says it can't find ACE.**
+1. Check that **ace-translation** is installed and turned on: in Claude under **Customize → Plugins**, in ChatGPT under **Plugins → TilBridge ACE**.
+2. On the same page, check that the **Ace Translation Review** skill is turned on.
+3. Restart the app, then start a new chat with “Use ACE”, for example “Use ACE to review this translation.”
+
+**ACE says it can't read the file.** Check that you shared the job folder, not just the file, and name the file within it, such as `Originals/Specs.docx`.
+
+**ACE settings don't open, or the page says the link expired.** Ask “Open ACE settings” again. Each link works once, within two minutes.
+
+**The hosted tools are missing after connecting.** Quit and reopen Claude and ChatGPT, both if both were open.
+
+**A hosted tool says ACE can't be reached.** The service may be briefly unavailable, and the free tools keep working. Try again later. If the chat says this computer's connection was refused, ask “Open ACE settings” and connect again with a current token from your agency.
+
+**It still doesn't work.** Ask the chat “Save ACE diagnostics.” ACE saves a text file in your Downloads folder and tells you its name. It lists ACE's version, your system and recent error codes. Open it to check, then send it to your ACE contact with a sentence about what you were doing.
+
+## Terminal and manual setup
+
+Most people never need this section.
+
+**The command-line connector** is inside either plugin ZIP on the [releases page](https://github.com/tilbridge/ace-connector/releases), in its `server` folder: `ace-connector` for macOS and `ace-connector.exe` for Windows. Use the ZIP from the same release as your installed plugin. Unzip it and open a terminal in the `server` folder.
+
+| Task | macOS (Terminal) | Windows (PowerShell) |
+|---|---|---|
+| Connect, entering the token at a hidden prompt | `./ace-connector connect` | `.\ace-connector.exe connect` |
+| Change a client's permissions | `./ace-connector permissions CLIENT_ID --send true --show true` | `.\ace-connector.exe permissions CLIENT_ID --send true --show true` |
+
+`--send` permits sending that client's job data to ACE; `--show` permits showing their guidance in chat. Use `false` to withdraw either. The client ID comes from the chat when the client is created or found.
+
+**Where ACE keeps its files.** The connection, jobs, permissions, delivery records and saved progress are in:
+- macOS: `~/Library/Application Support/ACE/`
+- Windows: `%USERPROFILE%\.ace\`
+
+The connection itself is `installation.json` in that folder, readable by programs running as your user. Updating or reinstalling the plugin keeps everything there. To disconnect this computer, delete only `installation.json` and restart the apps. Your agency can also revoke a computer's connection centrally.
+
+**Manual registration** (without the plugin):
+- Claude Code: put the executable on your PATH and run `claude mcp add --transport stdio ace -- ace-connector serve`.
+- Codex: add a local STDIO server in the desktop app's MCP settings, or add this to `~/.codex/config.toml` with your own path:
+
+  ```toml
+  [mcp_servers.ace]
+  command = "/absolute/path/to/ace-connector"
+  args = ["serve"]
+  env_vars = ["ACE_SERVICE_URL", "ACE_CONNECTOR_DIR", "ACE_INSTALLATION_TOKEN"]
+  ```
+
+  On macOS, run `chmod +x /absolute/path/to/ace-connector` first. Keep the token out of this file; the saved connection works without these variables.
+
+**Settings for custom setups.** `ACE_SERVICE_URL` changes the service (default `https://ace.tilbridge.com`) and `ACE_CONNECTOR_DIR` the folder above. A non-empty `ACE_INSTALLATION_TOKEN` takes precedence over the saved connection. A saved connection is sent only to the service it was made with. A desktop app started from the Dock, Finder or Start menu may not see variables set in your shell.
+
+## Licence and notices
+
+The [licence](LICENSE) covers the plugin. Each download and the installed plugin folder include the third-party notices (`THIRD-PARTY-NOTICES.txt` and `RUST-NOTICES.html`).

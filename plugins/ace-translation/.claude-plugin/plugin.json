@@ -1,7 +1,20 @@
 {
   "name": "ace-translation",
-  "version": "0.1.22",
+  "version": "0.2.0",
   "description": "Review bilingual Word documents in a shared local job folder with ACE.",
-  "author": {"name": "TilBridge"},
-  "license": "LicenseRef-ACE-Pilot"
+  "author": {
+    "name": "TilBridge",
+    "url": "https://tilbridge.kz"
+  },
+  "license": "LicenseRef-TilBridge-ACE",
+  "homepage": "https://tilbridge.kz/ace/",
+  "keywords": [
+    "translation",
+    "review",
+    "bilingual",
+    "docx",
+    "memoq",
+    "trados",
+    "phrase"
+  ]
 }

@@ -2,8 +2,8 @@
   "mcpServers": {
     "ace-plugin-local": {
       "type": "stdio",
-      "command": "/bin/sh",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/launch.sh"]
+      "command": "${CLAUDE_PLUGIN_ROOT}/server/ace-connector",
+      "args": ["serve"]
     }
   }
 }

@@ -1,12 +1,18 @@
 {
-  "name": "ace-pilot",
+  "name": "tilbridge",
   "owner": {
     "name": "TilBridge"
+  },
+  "metadata": {
+    "description": "TilBridge plugins for translation work: ACE reviews and delivers bilingual memoQ, Trados, TilBridge and Phrase files."
   },
   "plugins": [
     {
       "name": "ace-translation",
-      "source": "./plugins/ace-translation"
+      "source": "./plugins/ace-translation",
+      "description": "Review bilingual Word documents in a shared local job folder with ACE.",
+      "category": "productivity",
+      "homepage": "https://tilbridge.kz/ace/"
     }
   ]
 }
