@@ -160,6 +160,7 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 - **Client guidance:** when you ask ACE to remember an instruction, it keeps the instruction, your quoted confirmation, any example or required term, the job, and any client email or message excerpt you paste as evidence.
 - **Translation memory corrections:** ACE keeps the text replaced, its replacement, the pairs you left out, your exact words and each corrected translation; the originals stay in the history. A preview alone keeps nothing.
 - **Searches:** ACE does not keep your concordance search terms.
+- **Error reports:** so we can fix problems quickly, the ACE service sends an error report to Sentry when it fails, and records how long each request takes. A report says which step failed and why, using fixed codes. It never contains document text, file or client names, your token or your network address. Sentry stores reports in the EU.
 - **Diagnostics** never contain document text, file names, client names or your token, and nothing is sent automatically.
 
 How long the service keeps each kind of record: [retention schedule](https://ace.tilbridge.com/retention.txt).
