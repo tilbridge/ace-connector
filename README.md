@@ -139,15 +139,22 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 |---|---|---|
 | `open_job` | Finds the client for this file and opens a job, so the client's guidance applies. | “Review this translation for Acme” |
 | `create_client` | Creates a client after you confirm its name and the permissions for this computer. | “Keep this for a new client, Acme” |
-| `gather_brief` | Brings the client's instructions, terms, approved translations and near matches into the job. | (used automatically) |
+| `gather_brief` | Brings the client's instructions, terms and translation memory matches into the job. A match from an imported TMX file is marked imported, never shown as approved. | (used automatically) |
 | `keep_for_client` | Keeps the verified delivery as the client's record of the job. | “Keep the delivery for the client” |
 | `approve_final` | Saves a kept delivery, or a compared reviewer return, to the client's translation memory. | “Approve these translations into the TM” |
-| `compare_revision` | Compares a reviewer's returned memoQ Word file with your delivery and lists each change. | “Compare the reviewer's return” |
+| `compare_revision` | Compares a reviewer's returned Word file with your delivery and lists each change. The return must be in the delivery's format: memoQ, Trados, TilBridge or Phrase. A Phrase return must contain plain edits: accept or reject Word's tracked changes in it first. | “Compare the reviewer's return” |
 | `save_knowledge` | Remembers a client instruction you confirm, for every later job. | “Remember: Acme always writes ‘e-mail’” |
 | `retire_knowledge` | Stops using one of the client's instructions. | “Stop applying the e-mail rule” |
-| `search_concordance` | Searches the client's approved translations for a word or phrase, in the source or the target. | “How did we translate ‘warranty’ before?” |
-| `preview_tm_correction` | Shows which approved translations a correction would change, before you decide. | “Replace ‘Acme Ltd’ with ‘Acme LLP’ in the TM” |
+| `search_concordance` | Searches the client's translation memory for a word or phrase, in the source or the target. ACE can look up a client's previous wording when a term needs it, and you can ask for a lookup directly. | “How did we translate ‘warranty’ before?” |
+| `preview_tm_correction` | Shows which translation memory pairs a correction would change, before you decide. | “Replace ‘Acme Ltd’ with ‘Acme LLP’ in the TM” |
 | `correct_tm` | Applies the correction you approved after the preview. | “Yes, apply it except the second one” |
+| `preview_tm_import` | Uploads a TMX file of finished translations for one client and language direction and holds its pairs aside, unused, until you approve the import. It shows what the file holds: pairs, repeats, units it can't use and why, a few samples, and how many pairs the client's translation memory already has. ACE reads the file on this computer. A large file takes several calls, and the chat continues on its own. | “Add Acme-TM.tmx to Acme's German–Russian memory” |
+| `import_tm` | Adds the uploaded file to the client's translation memory after you approve the preview. Its matches are marked imported. | “Yes, import it” |
+| `withdraw_tm_import` | Stops using every pair of a TMX import, corrected ones included. | “Stop using the Acme TMX import” |
+| `create_project` | Creates a project for a client, so jobs and glossaries can be filed under it. | “Create the App project for Acme” |
+| `preview_glossary_change` | Shows what a glossary change would do: terms added, changed, retired or rejected, and where it applies. ACE reads a CSV or TSV file on this computer cell by cell; the chat converts other formats itself and tells you so, and its preview shows a sample. For a large or important glossary, save it as CSV first. | “Import this glossary for Acme's App project” |
+| `change_glossary` | Makes the glossary change you approved after the preview. | “Yes, import it” |
+| `read_glossary` | Lists your glossaries, or shows one glossary's terms and where it applies. | “Which glossaries do we have for Acme?” |
 
 ## Your data
 
@@ -157,7 +164,9 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 - **Keeping a delivery:** with the client's send permission, ACE sends the source and target of every row, including unchanged rows, and records a receipt for the file you saved.
 - **Findings when keeping:** ACE reports all outstanding findings together. If an omission is intentional and the finding allows it, explain your decision in chat; one reply can cover several findings with the same reason. For a blocking finding, correct the row, apply and verify again, then ask to keep the corrected delivery.
 - **Approving into translation memory:** ACE reads the kept copy on your computer and records your exact words, the file fingerprint, and the source and final target of every unprotected row with text on both sides, including unchanged translations. The receipt reports how many pairs it imported. A later job for that client can then receive an approved translation when the source matches and the languages are compatible. After comparing a reviewer's return, you can say “Use this reviewed version for the client's translation memory”; earlier pairs for changed rows stay in the approval history.
+- **Glossaries:** ACE reads a glossary file on your computer, with the send permission of the clients it applies to, and sends its terms, the file name and its fingerprint. It keeps the terms, your exact words and where you chose to apply the glossary. A job receives only the terms found in its rows. A preview alone keeps nothing.
 - **Client guidance:** when you ask ACE to remember an instruction, it keeps the instruction, your quoted confirmation, any example or required term, the job, and any client email or message excerpt you paste as evidence.
+- **TMX imports:** with the client's send permission, ACE reads the TMX file on your computer and sends the source and target of each translation unit in the chosen languages, the file name and its fingerprint. The file's other content, such as user names, dates and properties, stays on your computer. Until you approve the import, ACE holds the uploaded pairs aside and uses none of them. If you don't import an upload, it is kept at least seven days, then deleted when your agency next uploads a TMX file. Once you approve, ACE adds the pairs to the client's translation memory and keeps your exact words and the time. Withdrawing an import stops ACE from using its pairs and keeps them in the history.
 - **Translation memory corrections:** ACE keeps the text replaced, its replacement, the pairs you left out, your exact words and each corrected translation; the originals stay in the history. A preview alone keeps nothing.
 - **Searches:** ACE does not keep your concordance search terms.
 - **Error reports:** so we can fix problems quickly, the ACE service sends an error report to Sentry when it fails, and records how long each request takes. A report says which step failed and why, using fixed codes. It never contains document text, file or client names, your token or your network address. Sentry stores reports in the EU.
