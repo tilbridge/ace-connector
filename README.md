@@ -135,6 +135,8 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 
 ### Hosted tools, with a connection
 
+Each client has one translation memory per language direction, ready from the start: there is nothing to create. It fills when you approve a delivery or a reviewer's return (`approve_final`) and when you import a TMX file (`preview_tm_import`, then `import_tm`). Glossaries are different: you create each one, with `preview_glossary_change` and `change_glossary`.
+
 | Tool | What it does | Ask, for example |
 |---|---|---|
 | `open_job` | Finds the client for this file and opens a job, so the client's guidance applies. | “Review this translation for Acme” |
@@ -143,7 +145,7 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 | `keep_for_client` | Keeps the verified delivery as the client's record of the job. | “Keep the delivery for the client” |
 | `approve_final` | Saves a kept delivery, or a compared reviewer return, to the client's translation memory. | “Approve these translations into the TM” |
 | `compare_revision` | Compares a reviewer's returned Word file with your delivery and lists each change. The return must be in the delivery's format: memoQ, Trados, TilBridge or Phrase. A Phrase return must contain plain edits: accept or reject Word's tracked changes in it first. | “Compare the reviewer's return” |
-| `save_knowledge` | Remembers a client instruction you confirm, for every later job. | “Remember: Acme always writes ‘e-mail’” |
+| `save_knowledge` | Remembers a client instruction you confirm, for every later job of the client, or only of the job's project if you say so. The agency's own instructions for a whole language are set by its workspace operator with `ace-connector guidance`. | “Remember: Acme always writes ‘e-mail’” |
 | `retire_knowledge` | Stops using one of the client's instructions. | “Stop applying the e-mail rule” |
 | `search_concordance` | Searches the client's translation memory for a word or phrase, in the source or the target. ACE can look up a client's previous wording when a term needs it, and you can ask for a lookup directly. | “How did we translate ‘warranty’ before?” |
 | `preview_tm_correction` | Shows which translation memory pairs a correction would change, before you decide. | “Replace ‘Acme Ltd’ with ‘Acme LLP’ in the TM” |
@@ -152,8 +154,8 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 | `import_tm` | Adds the uploaded file to the client's translation memory after you approve the preview. Its matches are marked imported. | “Yes, import it” |
 | `withdraw_tm_import` | Stops using every pair of a TMX import, corrected ones included. | “Stop using the Acme TMX import” |
 | `create_project` | Creates a project for a client, so jobs and glossaries can be filed under it. | “Create the App project for Acme” |
-| `preview_glossary_change` | Shows what a glossary change would do: terms added, changed, retired or rejected, and where it applies. ACE reads a CSV or TSV file on this computer cell by cell; the chat converts other formats itself and tells you so, and its preview shows a sample. For a large or important glossary, save it as CSV first. | “Import this glossary for Acme's App project” |
-| `change_glossary` | Makes the glossary change you approved after the preview. | “Yes, import it” |
+| `preview_glossary_change` | Shows what creating a glossary or changing one would do: terms added, changed, retired or rejected, and where it applies. Terms can be typed in the chat or read from a file. ACE reads a CSV or TSV file on this computer cell by cell; the chat converts other formats itself and tells you so, and its preview shows a sample. For a large or important glossary, save it as CSV first. | “Create a German–Russian glossary for Acme with these terms” or “Import this glossary for Acme's App project” |
+| `change_glossary` | Creates or changes the glossary as you approved after the preview. | “Yes, import it” |
 | `read_glossary` | Lists your glossaries, or shows one glossary's terms and where it applies. | “Which glossaries do we have for Acme?” |
 
 ## Your data
