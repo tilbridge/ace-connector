@@ -148,6 +148,7 @@ Each client has one translation memory per language direction, ready from the st
 | `save_knowledge` | Remembers a client instruction you confirm, for every later job of the client, or only of the job's project if you say so. The agency's own instructions for a whole language are set by its workspace operator with `ace-connector guidance`. | “Remember: Acme always writes ‘e-mail’” |
 | `retire_knowledge` | Stops using one of the client's instructions. | “Stop applying the e-mail rule” |
 | `search_concordance` | Searches the client's translation memory for a word or phrase, in the source or the target. ACE can look up a client's previous wording when a term needs it, and you can ask for a lookup directly. | “How did we translate ‘warranty’ before?” |
+| `search_language_reference` | Looks up short passages from cleared grammar and spelling books for the job's target language, each cited by book and page. It changes nothing. Your project, client and agency instructions take precedence over it. It searches by meaning. You can ask in any language: the chat puts the question in the language the books are written in. If the reference isn't available yet, the chat says it consulted none. | “How is НЕ written with verbs in Russian?” |
 | `preview_tm_correction` | Shows which translation memory pairs a correction would change, before you decide. | “Replace ‘Acme Ltd’ with ‘Acme LLP’ in the TM” |
 | `correct_tm` | Applies the correction you approved after the preview. | “Yes, apply it except the second one” |
 | `preview_tm_import` | Uploads a TMX file of finished translations for one client and language direction and holds its pairs aside, unused, until you approve the import. It shows what the file holds: pairs, repeats, units it can't use and why, a few samples, and how many pairs the client's translation memory already has. ACE reads the file on this computer. A large file takes several calls, and the chat continues on its own. | “Add Acme-TM.tmx to Acme's German–Russian memory” |
@@ -157,6 +158,22 @@ Each client has one translation memory per language direction, ready from the st
 | `preview_glossary_change` | Shows what creating a glossary or changing one would do: terms added, changed, retired or rejected, and where it applies. Terms can be typed in the chat or read from a file. ACE reads a CSV or TSV file on this computer cell by cell; the chat converts other formats itself and tells you so, and its preview shows a sample. For a large or important glossary, save it as CSV first. | “Create a German–Russian glossary for Acme with these terms” or “Import this glossary for Acme's App project” |
 | `change_glossary` | Creates or changes the glossary as you approved after the preview. | “Yes, import it” |
 | `read_glossary` | Lists your glossaries, or shows one glossary's terms and where it applies. | “Which glossaries do we have for Acme?” |
+
+### Combining tools in one request
+
+One request can take several tools. The chat works through them in order, and stops to ask before anything that needs your approval: a new client, a preview of a glossary or translation memory change, and applying edits to your file.
+
+| Ask, for example | What the chat does |
+|---|---|
+| “New client: Acme. Create it, add a project called App, import their TMX and their glossary, then translate this file.” | `create_client`, `create_project`, `preview_tm_import` and `import_tm`, `preview_glossary_change` and `change_glossary`, then `open_job`, `gather_brief`, `read_local`, `save_edits`, `apply_local`, `verify_local` |
+| “Translate this file for Acme, check it, and give me the delivery.” | `open_job`, `gather_brief`, `read_local`, `save_working_brief`, `save_edits`, then `apply_local` and `verify_local` once you agree |
+| “Review the Kazakh. Where the client's rules don't settle a spelling or grammar question, check the reference books, then fix what's wrong.” | `open_job`, `gather_brief`, `read_local`, `search_language_reference` for the unresolved questions, `save_edits`, `apply_local`, `verify_local` |
+| “How did we translate ‘seal ring’ for Acme before? If the old translations disagree, fix them to ‘уплотнительное кольцо’.” | `search_concordance`, `preview_tm_correction`, then `correct_tm` once you approve |
+| “Look up how the manufacturer's website names this part, then add it to the App glossary.” | the chat app's own web search (ACE doesn't search the web), then `preview_glossary_change` and `change_glossary` |
+| “The reviewer sent their version back. Compare it with mine, save their corrections to Acme's memory, and remember the date format they asked for.” | `compare_revision`, `approve_final`, `save_knowledge` |
+| “I've checked the delivery. Keep it for the client and add it to their memory.” | `keep_for_client`, `approve_final` |
+| “Continue the Acme file from where we stopped yesterday.” | `read_working_brief`, `gather_brief`, `read_local` from the first unfinished row |
+| “ACE isn't responding. Save the diagnostics so I can send them to support.” | `save_diagnostics` |
 
 ## Your data
 
@@ -170,7 +187,7 @@ Each client has one translation memory per language direction, ready from the st
 - **Client guidance:** when you ask ACE to remember an instruction, it keeps the instruction, your quoted confirmation, any example or required term, the job, and any client email or message excerpt you paste as evidence.
 - **TMX imports:** with the client's send permission, ACE reads the TMX file on your computer and sends the source and target of each translation unit in the chosen languages, the file name and its fingerprint. The file's other content, such as user names, dates and properties, stays on your computer. Until you approve the import, ACE holds the uploaded pairs aside and uses none of them. If you don't import an upload, it is kept at least seven days, then deleted when your agency next uploads a TMX file. Once you approve, ACE adds the pairs to the client's translation memory and keeps your exact words and the time. Withdrawing an import stops ACE from using its pairs and keeps them in the history.
 - **Translation memory corrections:** ACE keeps the text replaced, its replacement, the pairs you left out, your exact words and each corrected translation; the originals stay in the history. A preview alone keeps nothing.
-- **Searches:** ACE does not keep your concordance search terms.
+- **Searches:** ACE does not keep your concordance search terms, or the questions you ask TilBridge's language reference. A reference question is searched on the ACE service, which also compares it by meaning there; it is not sent to any other service.
 - **Error reports:** so we can fix problems quickly, the ACE service sends an error report to Sentry when it fails, and records how long each request takes. A report says which step failed and why, using fixed codes. It never contains document text, file or client names, your token or your network address. Sentry stores reports in the EU.
 - **Diagnostics** never contain document text, file names, client names or your token, and nothing is sent automatically.
 

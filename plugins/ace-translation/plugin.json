@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ace-translation",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Review a bilingual translation in a shared job folder with ACE.",
   "license": "LicenseRef-TilBridge-ACE",
   "author": {
