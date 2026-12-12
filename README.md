@@ -83,7 +83,7 @@ An uploaded plugin never updates itself. When a new version is released, downloa
 
 ## Review a translation
 
-1. **Make a job folder.** Put the bilingual DOCX and any references in one folder. Subfolders help, for example `Originals/` for incoming files, `References/` for a glossary or brief, and `Deliveries/` for edited copies.
+1. **Make a job folder.** Put the bilingual DOCX and any references in one folder. Subfolders help, for example `Originals/` for incoming files and `References/` for a glossary or brief. ACE saves its work in an `ACE` folder it creates inside.
 2. **Share the folder with the chat.**
    - In Claude, choose **+ → Add folder** and select the job folder.
    - In ChatGPT, switch to **Codex** and select the job folder.
@@ -93,7 +93,11 @@ An uploaded plugin never updates itself. When a new version is released, downloa
 
    > Use ACE to review the Kazakh translation in Originals/Specs.docx. Consult References/Glossary.xlsx for terminology. Show me the proposed edits before changing anything.
 
-4. **Approve and deliver.** Choose the edits you want, then ask: “Apply my selections, save the copy under Deliveries, and verify it.” ACE writes the delivery and checks it against the original. The delivered file keeps the original filename. Import it into your CAT tool from the path ACE gives you.
+4. **Approve and deliver.** Choose the edits you want, then ask: “Apply my selections and verify it.” ACE writes the delivery and checks it against the original. Your original stays where it is.
+   - **Where it goes:** a numbered folder for each round of work, named after a tag, such as `ACE/001_Review`, then `ACE/002_Final`. The chat picks the tag that fits the work, or asks you.
+   - **Your tags:** set them in ACE settings, under **Work folders** (“Open ACE settings”). They apply to this computer.
+   - **The file name:** the delivered file keeps the original filename. A changed version within the same round goes into a numbered subfolder, such as `ACE/001_Review/2/`.
+   - **Importing:** import it into your CAT tool from the path ACE gives you.
 
 Long files are worked through in batches, and ACE saves progress after each one. If you stop or the chat is interrupted, open the file again later, in the same app or the other one, and ACE offers to continue where you left off.
 
@@ -128,9 +132,9 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 | `save_working_brief` | Saves the chat's working notes for this file: what to translate or leave, terms and their basis, style and open points. | (used automatically) |
 | `read_working_brief` | Reads those notes back after a break, in a long conversation or in the other app. | “Continue the review” |
 | `save_edits` | Saves each batch of edits on your computer and tracks which rows are done. | (used automatically) |
-| `apply_local` | Writes your approved edits into a delivery copy of the original file. | “Apply my selections” |
+| `apply_local` | Writes your approved edits into a delivery copy of the original file, in a numbered folder for this round of work in your job folder. | “Apply my selections” |
 | `verify_local` | Checks the delivery against the original and the approved edits. | “Verify it” |
-| `open_dashboard` | Opens ACE settings beside the chat, to connect this computer or change its token. | “Open ACE settings” |
+| `open_dashboard` | Opens ACE settings beside the chat, to set your work-folder tags, connect this computer or change its token. | “Open ACE settings” |
 | `save_diagnostics` | Saves a text file of ACE's recent errors to your Downloads folder for support. | “Save ACE diagnostics” |
 
 ### Hosted tools, with a connection
@@ -158,6 +162,10 @@ Each client has one translation memory per language direction, ready from the st
 | `preview_glossary_change` | Shows what creating a glossary or changing one would do: terms added, changed, retired or rejected, and where it applies. Terms can be typed in the chat or read from a file. ACE reads a CSV or TSV file on this computer cell by cell; the chat converts other formats itself and tells you so, and its preview shows a sample. For a large or important glossary, save it as CSV first. | “Create a German–Russian glossary for Acme with these terms” or “Import this glossary for Acme's App project” |
 | `change_glossary` | Creates or changes the glossary as you approved after the preview. | “Yes, import it” |
 | `read_glossary` | Lists your glossaries, or shows one glossary's terms and where it applies. | “Which glossaries do we have for Acme?” |
+| `start_mqm_evaluation` | Starts an MQM quality evaluation of a bilingual file for a client. ACE registers the file, runs its own checks and gives the chat the scoring profile and the first batch of rows. It never edits the file, approves anything or changes the translation memory. | “Evaluate this translation with MQM for Acme” |
+| `save_mqm_findings` | Saves the chat's findings for one batch of rows, clean rows included. ACE refuses a finding it can't verify against the file and says why. | (used automatically) |
+| `read_mqm_check_findings` | Reads the rest of a batch's check findings when there are too many for one reply. | (used automatically) |
+| `finish_mqm_evaluation` | Computes the score once every row is saved and opens the scorecard beside the chat. There you can set a pass threshold, run a second evaluation with another model, and save the scorecard as an Excel file. It goes into the job folder's ACE folder, under the tag you link to MQM evaluation, or beside the file. | “Finish the evaluation” |
 
 ### Combining tools in one request
 
@@ -173,6 +181,7 @@ One request can take several tools. The chat works through them in order, and st
 | “The reviewer sent their version back. Compare it with mine, save their corrections to Acme's memory, and remember the date format they asked for.” | `compare_revision`, `approve_final`, `save_knowledge` |
 | “I've checked the delivery. Keep it for the client and add it to their memory.” | `keep_for_client`, `approve_final` |
 | “Continue the Acme file from where we stopped yesterday.” | `read_working_brief`, `gather_brief`, `read_local` from the first unfinished row |
+| “Score the German–Russian translation in Originals for Acme.” | `start_mqm_evaluation`, `read_local` and `save_mqm_findings` batch by batch, then `finish_mqm_evaluation` |
 | “ACE isn't responding. Save the diagnostics so I can send them to support.” | `save_diagnostics` |
 
 ## Your data
