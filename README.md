@@ -187,6 +187,7 @@ One request can take several tools. The chat works through them in order, and st
 - **Client guidance:** when you ask ACE to remember an instruction, it keeps the instruction, your quoted confirmation, any example or required term, the job, and any client email or message excerpt you paste as evidence.
 - **TMX imports:** with the client's send permission, ACE reads the TMX file on your computer and sends the source and target of each translation unit in the chosen languages, the file name and its fingerprint. The file's other content, such as user names, dates and properties, stays on your computer. Until you approve the import, ACE holds the uploaded pairs aside and uses none of them. If you don't import an upload, it is kept at least seven days, then deleted when your agency next uploads a TMX file. Once you approve, ACE adds the pairs to the client's translation memory and keeps your exact words and the time. Withdrawing an import stops ACE from using its pairs and keeps them in the history.
 - **Translation memory corrections:** ACE keeps the text replaced, its replacement, the pairs you left out, your exact words and each corrected translation; the originals stay in the history. A preview alone keeps nothing.
+- **A second MQM evaluation:** if you run one, ACE sends the file's rows, ACE's check findings, and the client's terms and instructions to the model provider you set, using your own API key, and only if the client's authorization names that exact address. Your key stays on this computer; ACE never sends it to the service or shows it in the chat.
 - **Searches:** ACE does not keep your concordance search terms, or the questions you ask TilBridge's language reference. A reference question is searched on the ACE service, which also compares it by meaning there; it is not sent to any other service.
 - **Error reports:** so we can fix problems quickly, the ACE service sends an error report to Sentry when it fails, and records how long each request takes. A report says which step failed and why, using fixed codes. It never contains document text, file or client names, your token or your network address. Sentry stores reports in the EU.
 - **Diagnostics** never contain document text, file names, client names or your token, and nothing is sent automatically.
@@ -222,6 +223,7 @@ Most people never need this section.
 |---|---|---|
 | Connect, entering the token at a hidden prompt | `./ace-connector connect` | `.\ace-connector.exe connect` |
 | Change a client's permissions | `./ace-connector permissions CLIENT_ID --send true --show true` | `.\ace-connector.exe permissions CLIENT_ID --send true --show true` |
+| Allow a client's text to go to a second MQM evaluator | `./ace-connector second-evaluator CLIENT_ID --endpoint https://api.openai.com/v1 --allow true` | `.\ace-connector.exe second-evaluator CLIENT_ID --endpoint https://api.openai.com/v1 --allow true` |
 
 `--send` permits sending that client's job data to ACE; `--show` permits showing their guidance in chat. Use `false` to withdraw either. The client ID comes from the chat when the client is created or found.
 
