@@ -175,6 +175,10 @@ Each client has one translation memory per language direction, ready from the st
 |---|---|---|
 | `open_job` | Finds the client for this file and opens a job, so the client's guidance applies. | “Review this translation for Acme” |
 | `create_client` | Creates a client after you confirm its name and the permissions for this computer. | “Keep this for a new client, Acme” |
+| `find_client` | Finds which client an e-mail or other correspondence comes from, by the sender's and Reply-To addresses and any company name. It suggests a client only when one client's contact has that exact address and nothing else matches; otherwise the chat asks you. The addresses are sent to ACE before any client is identified; ACE does not save the lookup details. | “Which client is this e-mail from?” |
+| `read_client` | Shows what ACE holds on a client: its contacts, e-mail domains and projects. | “What do we have on Acme?” |
+| `preview_client_change` | Shows what adding, replacing or retiring a client's contacts or e-mail domains would do. The chat may propose a change an e-mail shows, such as a new sender; nothing is recorded yet. | “Add the new sender to Acme's contacts” |
+| `change_client` | Records the change you approved after the preview, with your words. | “Yes, add her” |
 | `gather_brief` | Brings the client's instructions, terms and translation memory matches into the job. A match from an imported TMX file is marked imported, never shown as approved. | (used automatically) |
 | `keep_for_client` | Keeps the verified delivery as the client's record of the job. | “Keep the delivery for the client” |
 | `approve_final` | Saves a kept delivery, or a compared reviewer return, to the client's translation memory. | “Approve these translations into the TM” |
@@ -199,7 +203,7 @@ Each client has one translation memory per language direction, ready from the st
 
 ### Combining tools in one request
 
-One request can take several tools. The chat works through them in order, and stops to ask before anything that needs your approval: a new client, a preview of a glossary or translation memory change, and applying edits to your file.
+One request can take several tools. The chat works through them in order, and stops to ask before anything that needs your approval: a new client, a preview of a glossary, translation memory or client record change, and applying edits to your file.
 
 | Ask, for example | What the chat does |
 |---|---|
@@ -212,6 +216,7 @@ One request can take several tools. The chat works through them in order, and st
 | “I've checked the delivery. Keep it for the client and add it to their memory.” | `keep_for_client`, `approve_final` |
 | “Continue the Acme file from where we stopped yesterday.” | `read_working_brief`, `gather_brief`, `read_local` from the first unfinished row |
 | “Score the German–Russian translation in Originals for Acme.” | `start_mqm_evaluation`, `read_local` and `save_mqm_findings` batch by batch, then `finish_mqm_evaluation` |
+| “Check my inbox for new requests and tell me which clients they come from and what we hold on them.” | the chat app's own mail integration (ACE doesn't read mail), then `find_client` and `read_client` for each, and `preview_client_change` for a new sender, recorded with `change_client` only once you approve |
 | “ACE isn't responding. Save the diagnostics so I can send them to support.” | `save_diagnostics` |
 
 ## Your data
@@ -219,6 +224,8 @@ One request can take several tools. The chat works through them in order, and st
 - **Your bilingual files stay on your computer.** ACE reads and writes them locally.
 - **Your chat provider** (Anthropic or OpenAI) receives what appears in the chat, as with any conversation.
 - **Finding the client:** ACE sends the document's fingerprint, fingerprints of its source rows and the client name, if you gave one. The review continues if nothing matches.
+- **Finding a client from an email.** Your chat app reads the email. To identify the client, it sends ACE the sender’s address, the Reply-To address if different, and any supplied company name. This happens before a client is identified. ACE does not save the lookup details.
+- **Keeping contacts.** ACE saves contacts and email domains only after you approve the proposed changes. It keeps your confirmation and any supporting evidence supplied with the change.
 - **Keeping a delivery:** with the client's send permission, ACE sends the source and target of every row, including unchanged rows, and records a receipt for the file you saved.
 - **Findings when keeping:** ACE reports all outstanding findings together. If an omission is intentional and the finding allows it, explain your decision in chat; one reply can cover several findings with the same reason. For a blocking finding, correct the row, apply and verify again, then ask to keep the corrected delivery.
 - **Approving into translation memory:** ACE reads the kept copy on your computer and records your exact words, the file fingerprint, and the source and final target of every unprotected row with text on both sides, including unchanged translations. The receipt reports how many pairs it imported. A later job for that client can then receive an approved translation when the source matches and the languages are compatible. After comparing a reviewer's return, you can say “Use this reviewed version for the client's translation memory”; earlier pairs for changed rows stay in the approval history.
