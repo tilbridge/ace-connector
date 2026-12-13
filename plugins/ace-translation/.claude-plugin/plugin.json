@@ -1,7 +1,7 @@
 {
   "name": "ace-translation",
-  "version": "0.2.13",
-  "description": "Review bilingual Word documents in a shared local job folder with ACE.",
+  "version": "0.2.14",
+  "description": "Review bilingual Word and native XLIFF files in a shared job folder with ACE.",
   "author": {
     "name": "TilBridge",
     "url": "https://tilbridge.kz"

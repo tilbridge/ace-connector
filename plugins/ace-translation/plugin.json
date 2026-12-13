@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ace-translation",
-  "version": "0.2.13",
+  "version": "0.2.14",
   "description": "Review a bilingual translation in a shared job folder with ACE.",
   "license": "LicenseRef-TilBridge-ACE",
   "author": {
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "TilBridge ACE",
         "shortDescription": "Review bilingual translations",
-        "longDescription": "Review, translate and post-edit bilingual Word exports from memoQ, Trados, TilBridge and Phrase in a shared job folder. ACE reads, writes and verifies the file on your computer, so the CAT tool imports it back unchanged apart from your edits. With an installation token from your agency, ACE adds client knowledge, terminology and translation memory.",
+        "longDescription": "Review, translate and post-edit bilingual Word exports, Trados SDLXLIFF and memoQ MQXLIFF in a shared job folder. ACE writes a separate copy and checks it against the original and your approved edits. With an installation token from your agency, ACE adds client knowledge, terminology and translation memory.",
         "developerName": "TilBridge",
         "category": "Productivity",
         "capabilities": [

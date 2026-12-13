@@ -10,7 +10,7 @@
     {
       "name": "ace-translation",
       "source": "./plugins/ace-translation",
-      "description": "Review bilingual Word documents in a shared local job folder with ACE.",
+      "description": "Review bilingual Word and native XLIFF files in a shared job folder with ACE.",
       "category": "productivity",
       "homepage": "https://tilbridge.kz/ace/"
     }

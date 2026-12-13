@@ -1,13 +1,38 @@
 # TilBridge ACE
 
-ACE reviews, translates and post-edits bilingual Word files exported from memoQ, Trados, TilBridge and Phrase, inside Claude or ChatGPT on your computer. The chat proposes the edits, and ACE reads, writes and checks the file, so your CAT tool imports it back with only your approved changes.
+Review, translate or post-edit bilingual Word and native XLIFF files in Claude or ChatGPT, then take a verified copy back to your CAT tool with only your approved changes. ACE keeps the original intact.
 
-- **Free, with no account:** review a bilingual file, apply your approved edits and verify the delivered copy. Your Word files stay on your computer.
+- **Free, with no account:** review a bilingual file, apply your approved edits and verify the delivered copy. Your files stay on your computer.
 - **With a connection from your agency:** ACE also keeps each client's instructions, terminology and approved translations, and brings them into every new job for that client.
 
 ACE is one plugin, **ace-translation** (shown as **TilBridge ACE**), for macOS and Windows in both apps.
 
-**Contents:** [Before you start](#before-you-start) · [Install](#install) · [Keep ACE up to date](#keep-ace-up-to-date) · [Review a translation](#review-a-translation) · [Connect for hosted work](#connect-for-hosted-work) · [What ACE can do](#what-ace-can-do) · [Your data](#your-data) · [If ACE doesn't respond](#if-ace-doesnt-respond) · [Terminal and manual setup](#terminal-and-manual-setup) · [Licence](#licence-and-notices)
+**Contents:** [File formats](#file-formats) · [Before you start](#before-you-start) · [Install](#install) · [Keep ACE up to date](#keep-ace-up-to-date) · [Review a translation](#review-a-translation) · [Connect for hosted work](#connect-for-hosted-work) · [What ACE can do](#what-ace-can-do) · [Your data](#your-data) · [If ACE doesn't respond](#if-ace-doesnt-respond) · [Terminal and manual setup](#terminal-and-manual-setup) · [Licence](#licence-and-notices)
+
+## File formats
+
+ACE supports bilingual Word exports from memoQ, Trados, TilBridge and Phrase for local and hosted work. For native files, use the following guide.
+
+| Native format | Editing options | Availability |
+|---|---|---|
+| Trados SDLXLIFF | Direct or tracked | Local and hosted |
+| memoQ MQXLIFF | Direct or tracked | Local and hosted |
+| Phrase MXLIFF | Direct only | Local preview |
+| Smartcat XLIFF | Direct edits on untagged rows | Local preview |
+| TilBridge XLIFF | Direct edits on Draft and Confirmed segments | Local preview |
+
+**Local preview.** Reimport is unverified in Phrase, Smartcat and TilBridge for these three native formats. Keep the original and test a copy in the originating project before delivery. ACE recognises specific Smartcat and TilBridge exports with the extension `.xlf` or `.xliff`. Other XLIFF variants may be refused.
+
+### Direct edits and tracked changes
+
+Tell the chat which you want. You can accept or reject tracked edits in Studio or memoQ. If ACE cannot track an edit, it stops without applying it directly. Locked rows stay locked.
+
+- **Trados SDLXLIFF.** Resolve pending revisions in Studio before opening the file in ACE. ACE can track changes only in plain-text targets marked **Translated**. You must explicitly approve edits to those segments.
+- **memoQ MQXLIFF.** Rows with pending target changes are read-only. You can edit other eligible rows. Before comparing a reviewer's return, resolve all pending changes in memoQ. Source revisions and nested revisions require memoQ.
+- **memoQ row eligibility.** Direct and tracked edits are available for **Not started**, **Pre-translated**, **Edited** and **Rejected** segments. You must explicitly approve edits to **Translator confirmed** and **Reviewer 1 confirmed** segments. **Reviewer 2 confirmed** segments and rows with range annotations are read-only. The target field must exist, even if empty. Keep inline tags in order.
+- **TilBridge XLIFF.** You can edit **Draft** and **Confirmed** segments. Editing a confirmed segment requires your explicit approval. **Untranslated** segments are read-only.
+
+External QA reports work with bilingual DOCX files only.
 
 ## Before you start
 
@@ -83,15 +108,19 @@ An uploaded plugin never updates itself. When a new version is released, downloa
 
 ## Review a translation
 
-1. **Make a job folder.** Put the bilingual DOCX and any references in one folder. Subfolders help, for example `Originals/` for incoming files and `References/` for a glossary or brief. ACE saves its work in an `ACE` folder it creates inside.
+1. **Make a job folder.** Put the bilingual file and any references in one folder. Subfolders help, for example `Originals/` for incoming files and `References/` for a glossary or brief. ACE saves its work in an `ACE` folder it creates inside.
 2. **Share the folder with the chat.**
    - In Claude, choose **+ → Add folder** and select the job folder.
    - In ChatGPT, switch to **Codex** and select the job folder.
 
-   Attaching a single DOCX uploads a copy, and ACE then can't work on your file. Share the folder instead.
-3. **Ask:** “Review this translation.” If the folder holds one bilingual DOCX, you don't need to name it. You can also be specific:
+   Attaching a single file uploads a copy, and ACE then can't work on your file. Share the folder instead.
+3. **Ask:** “Review this translation.” If the folder holds one bilingual file, you don't need to name it. You can also be specific:
 
    > Use ACE to review the Kazakh translation in Originals/Specs.docx. Consult References/Glossary.xlsx for terminology. Show me the proposed edits before changing anything.
+
+   > Review Manual.sdlxliff. Track my approved changes so I can accept or reject them in Studio.
+
+   > Edit Labels.mqxliff directly. List any rows I need to resolve in memoQ.
 
 4. **Approve and deliver.** Choose the edits you want, then ask: “Apply my selections and verify it.” ACE writes the delivery and checks it against the original. Your original stays where it is.
    - **Where it goes:** a numbered folder for each round of work, named after a tag, such as `ACE/001_Review`, then `ACE/002_Final`. The chat picks the tag that fits the work, or asks you.
@@ -128,15 +157,15 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 
 | Tool | What it does | Ask, for example |
 |---|---|---|
-| `read_local` | Reads the bilingual DOCX: languages, segments, tags and statuses, page by page. | “Review this translation” |
+| `read_local` | Reads languages, segments, tags and statuses from a supported bilingual file, page by page. | “Review this translation” |
 | `save_working_brief` | Saves the chat's working notes for this file: what to translate or leave, terms and their basis, style and open points. | (used automatically) |
 | `read_working_brief` | Reads those notes back after a break, in a long conversation or in the other app. | “Continue the review” |
 | `save_edits` | Saves each batch of edits on your computer and tracks which rows are done. | (used automatically) |
-| `apply_local` | Writes your approved edits into a delivery copy of the original file, in a numbered folder for this round of work in your job folder. | “Apply my selections” |
+| `apply_local` | Writes your approved edits into a separate delivery copy in the folder for this round. For SDLXLIFF and MQXLIFF you can request tracked changes. | “Apply my selections” |
 | `verify_local` | Checks the delivery against the original and the approved edits. | “Verify it” |
 | `open_dashboard` | Opens ACE settings beside the chat, to set your work-folder tags, connect this computer or change its token. | “Open ACE settings” |
 | `save_diagnostics` | Saves a text file of ACE's recent errors to your Downloads folder for support. | “Save ACE diagnostics” |
-| `read_qa_report` | Reads a QA report from memoQ, Xbench, QA Distiller or Verifika on your computer and places its warnings on the file's rows, listing those it can't place. | “Go through the Xbench report for this file” |
+| `read_qa_report` | Matches memoQ, Xbench, QA Distiller or Verifika warnings to rows in a bilingual DOCX and lists warnings it cannot place. | “Go through the Xbench report for this file” |
 
 ### Hosted tools, with a connection
 
@@ -149,7 +178,7 @@ Each client has one translation memory per language direction, ready from the st
 | `gather_brief` | Brings the client's instructions, terms and translation memory matches into the job. A match from an imported TMX file is marked imported, never shown as approved. | (used automatically) |
 | `keep_for_client` | Keeps the verified delivery as the client's record of the job. | “Keep the delivery for the client” |
 | `approve_final` | Saves a kept delivery, or a compared reviewer return, to the client's translation memory. | “Approve these translations into the TM” |
-| `compare_revision` | Compares a reviewer's returned Word file with your delivery and lists each change. The return must be in the delivery's format: memoQ, Trados, TilBridge or Phrase. A Phrase return must contain plain edits: accept or reject Word's tracked changes in it first. | “Compare the reviewer's return” |
+| `compare_revision` | Compares a reviewer's return with your delivery in the same format. For SDLXLIFF and MQXLIFF, resolve pending changes in the original editor first. For Phrase DOCX, accept or reject tracked changes in Word first. | “Compare the reviewer's return” |
 | `save_knowledge` | Remembers a client instruction you confirm, for every later job of the client, or only of the job's project if you say so. The agency's own instructions for a whole language are set by its workspace operator with `ace-connector guidance`. | “Remember: Acme always writes ‘e-mail’” |
 | `retire_knowledge` | Stops using one of the client's instructions. | “Stop applying the e-mail rule” |
 | `search_concordance` | Searches the client's translation memory for a word or phrase, in the source or the target. ACE can look up a client's previous wording when a term needs it, and you can ask for a lookup directly. | “How did we translate ‘warranty’ before?” |
@@ -187,7 +216,7 @@ One request can take several tools. The chat works through them in order, and st
 
 ## Your data
 
-- **Your Word files stay on your computer.** ACE reads and writes them locally.
+- **Your bilingual files stay on your computer.** ACE reads and writes them locally.
 - **Your chat provider** (Anthropic or OpenAI) receives what appears in the chat, as with any conversation.
 - **Finding the client:** ACE sends the document's fingerprint, fingerprints of its source rows and the client name, if you gave one. The review continues if nothing matches.
 - **Keeping a delivery:** with the client's send permission, ACE sends the source and target of every row, including unchanged rows, and records a receipt for the file you saved.
@@ -208,7 +237,7 @@ How long the service keeps each kind of record: [retention schedule](https://ace
 
 **First, quit the chat app completely and open it again.** Use **Quit** from the app's menu; closing the window can leave the app running. This fixes most problems, especially after installing, updating or connecting.
 
-**The chat reads the Word file itself, or says it can't find ACE.**
+**The chat reads the bilingual file itself, or says it can't find ACE.**
 1. Check that **ace-translation** is installed and turned on: in Claude under **Customize → Plugins**, in ChatGPT under **Plugins → TilBridge ACE**.
 2. On the same page, check that the **Ace Translation Review** skill is turned on.
 3. Restart the app, then start a new chat with “Use ACE”, for example “Use ACE to review this translation.”
