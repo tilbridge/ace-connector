@@ -136,6 +136,7 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 | `verify_local` | Checks the delivery against the original and the approved edits. | “Verify it” |
 | `open_dashboard` | Opens ACE settings beside the chat, to set your work-folder tags, connect this computer or change its token. | “Open ACE settings” |
 | `save_diagnostics` | Saves a text file of ACE's recent errors to your Downloads folder for support. | “Save ACE diagnostics” |
+| `read_qa_report` | Reads a QA report from memoQ, Xbench, QA Distiller or Verifika on your computer and places its warnings on the file's rows, listing those it can't place. | “Go through the Xbench report for this file” |
 
 ### Hosted tools, with a connection
 
@@ -162,7 +163,7 @@ Each client has one translation memory per language direction, ready from the st
 | `preview_glossary_change` | Shows what creating a glossary or changing one would do: terms added, changed, retired or rejected, and where it applies. Terms can be typed in the chat or read from a file. ACE reads a CSV or TSV file on this computer cell by cell; the chat converts other formats itself and tells you so, and its preview shows a sample. For a large or important glossary, save it as CSV first. | “Create a German–Russian glossary for Acme with these terms” or “Import this glossary for Acme's App project” |
 | `change_glossary` | Creates or changes the glossary as you approved after the preview. | “Yes, import it” |
 | `read_glossary` | Lists your glossaries, or shows one glossary's terms and where it applies. | “Which glossaries do we have for Acme?” |
-| `start_mqm_evaluation` | Starts an MQM quality evaluation of a bilingual file for a client. ACE registers the file, runs its own checks and gives the chat the scoring profile and the first batch of rows. It never edits the file, approves anything or changes the translation memory. | “Evaluate this translation with MQM for Acme” |
+| `start_mqm_evaluation` | Starts an MQM quality evaluation of a bilingual file for a client. ACE registers the file, runs its own checks and gives the chat the scoring profile, the client's instructions to apply and the first batch of rows. If the client's instructions change during an evaluation, starting again opens a new evaluation under them. It never edits the file, approves anything or changes the translation memory. | “Evaluate this translation with MQM for Acme” |
 | `save_mqm_findings` | Saves the chat's findings for one batch of rows, clean rows included. ACE refuses a finding it can't verify against the file and says why. | (used automatically) |
 | `read_mqm_check_findings` | Reads the rest of a batch's check findings when there are too many for one reply. | (used automatically) |
 | `finish_mqm_evaluation` | Computes the score once every row is saved and opens the scorecard beside the chat. There you can set a pass threshold, run a second evaluation with another model, and save the scorecard as an Excel file. It goes into the job folder's ACE folder, under the tag you link to MQM evaluation, or beside the file. | “Finish the evaluation” |
