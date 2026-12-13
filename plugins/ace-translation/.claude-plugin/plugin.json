@@ -1,6 +1,6 @@
 {
   "name": "ace-translation",
-  "version": "0.2.12",
+  "version": "0.2.13",
   "description": "Review bilingual Word documents in a shared local job folder with ACE.",
   "author": {
     "name": "TilBridge",
