@@ -1,6 +1,6 @@
 {
   "name": "ace-translation",
-  "version": "0.2.16",
+  "version": "0.3.0",
   "description": "Review bilingual Word and native XLIFF files in a shared job folder with ACE.",
   "author": {
     "name": "TilBridge",

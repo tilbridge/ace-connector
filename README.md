@@ -5,7 +5,7 @@ Review, translate or post-edit bilingual Word and native XLIFF files in Claude o
 - **Free, with no account:** review a bilingual file, apply your approved edits and verify the delivered copy. Your files stay on your computer.
 - **With a connection from your agency:** ACE also keeps each client's instructions, terminology and approved translations, and brings them into every new job for that client.
 
-ACE is one plugin, **ace-translation** (shown as **TilBridge ACE**), for macOS and Windows in both apps.
+ACE is one plugin, **ace-translation** (shown as **TilBridge ACE**), for macOS and Windows in both apps. In Claude, the plugin comes with the **TilBridge ACE** desktop extension, which runs ACE and shows ACE settings in the chat.
 
 **Contents:** [File formats](#file-formats) · [Before you start](#before-you-start) · [Install](#install) · [Keep ACE up to date](#keep-ace-up-to-date) · [Review a translation](#review-a-translation) · [Connect for hosted work](#connect-for-hosted-work) · [What ACE can do](#what-ace-can-do) · [Your data](#your-data) · [If ACE doesn't respond](#if-ace-doesnt-respond) · [Terminal and manual setup](#terminal-and-manual-setup) · [Licence](#licence-and-notices)
 
@@ -46,15 +46,18 @@ Install ACE from the TilBridge marketplace, `tilbridge/ace-connector`. The app t
 
 ### Claude
 
+In Claude, ACE has two parts: the **ace-translation** plugin tells Claude how to use ACE, and the **TilBridge ACE** desktop extension runs ACE. Install both.
+
 1. In the Claude desktop app, open **Customize → Plugins**.
 2. Select **Add → Add marketplace** and enter `tilbridge/ace-connector`.
 3. Select **ace-translation** from the TilBridge marketplace and add it.
-4. Open the TilBridge marketplace and turn on **Sync automatically**, so ACE stays up to date. Otherwise ACE stays at the version you installed.
-5. Quit Claude completely and open it again.
+4. Open the TilBridge marketplace and turn on **Sync automatically**, so the plugin stays up to date. Otherwise it stays at the version you installed.
+5. Download **ace-connector.mcpb** from the [latest release](https://github.com/tilbridge/ace-connector/releases/latest) and open it. Claude shows the **TilBridge ACE** extension: select **Install**.
+6. Quit Claude completely and open it again.
 
-Claude installs plugins on your account, so ACE also appears on your other computers where you are signed in to Claude, Macs and Windows PCs alike.
+Claude installs plugins on your account, so the plugin also appears on your other computers where you are signed in to Claude. The extension is installed on each computer: on another Mac or Windows PC, repeat step 5 there.
 
-**Claude Code, from a terminal.** Plugins installed from the Claude Code command line aren't added to your Claude account ([Anthropic's plugin guide](https://claude.com/docs/plugins/overview)), so use the steps above to install ACE on your account.
+**Claude Code, from a terminal.** Plugins installed from the Claude Code command line aren't added to your Claude account ([Anthropic's plugin guide](https://claude.com/docs/plugins/overview)), so use the steps above to install ACE on your account. Claude Code doesn't load desktop extensions: to use ACE there, also register the connector yourself (see [Terminal and manual setup](#terminal-and-manual-setup)).
 
 ```sh
 claude plugin marketplace add tilbridge/ace-connector
@@ -81,7 +84,7 @@ claude plugin install ace-translation@tilbridge
 
 ### Without the marketplace
 
-If you can't add a marketplace, download the ZIP for your app from the [latest release](https://github.com/tilbridge/ace-connector/releases): **ace-claude.zip** or **ace-openai.zip**. In Claude, upload it under **Customize → Plugins → Add → Upload plugin**; in ChatGPT, under **Plugins → Add**. Then install **ace-translation** and restart the app.
+If you can't add a marketplace, download the ZIP for your app from the [latest release](https://github.com/tilbridge/ace-connector/releases): **ace-claude.zip** or **ace-openai.zip**. In Claude, upload it under **Customize → Plugins → Add → Upload plugin**, and install the extension as in step 5 above; in ChatGPT, upload it under **Plugins → Add**. Then install **ace-translation** and restart the app.
 
 An uploaded plugin shows your name as its developer, and ChatGPT shows it with a generic icon; it is still ACE. The upload is kept on your account, so it also appears on your other computers. It never updates itself (see [Keep ACE up to date](#keep-ace-up-to-date)).
 
@@ -93,7 +96,9 @@ On the plugin's page, check that the **Ace Translation Review** skill is turned 
 
 ## Keep ACE up to date
 
-The [releases page](https://github.com/tilbridge/ace-connector/releases) lists what each version changed. After any update, **quit and reopen the chat app**: apps load plugins only when they start. The plugin's page shows the installed version.
+The [releases page](https://github.com/tilbridge/ace-connector/releases) lists what each version changed. After any update, **quit and reopen the chat app**: apps load plugins and extensions only when they start. The plugin's page shows the installed version.
+
+**In Claude, the extension never updates itself.** When a release includes a new **ace-connector.mcpb**, download it on each computer and open it: Claude replaces the installed extension. Update the plugin first, then the extension.
 
 ### Installed from the marketplace
 
@@ -104,7 +109,11 @@ Nothing to uninstall or download: update the marketplace and ACE updates with it
 
 ### Uploaded as a ZIP
 
-An uploaded plugin never updates itself. When a new version is released, download the new ZIP (**ace-claude.zip** or **ace-openai.zip**). Uninstall ACE in the app's plugin settings, then upload and install the new ZIP. Your connection, clients and saved work are stored on your computer, not in the plugin, so they are kept.
+An uploaded plugin never updates itself. When a new version is released, download the new ZIP (**ace-claude.zip** or **ace-openai.zip**). Uninstall ACE in the app's plugin settings, then upload and install the new ZIP. Your connection, work-folder tags and local settings are preserved. Your agency’s client records remain on the ACE service, and your saved files stay where they are.
+
+### Moving to the Claude extension (from ACE 0.2)
+
+Up to 0.2, ACE ran inside Claude's plugin. From 0.3.0, it runs in the desktop extension, and the plugin holds only the instructions. Update the plugin as above, then install **ace-connector.mcpb** as in [Install](#claude), step 5, and restart Claude. Until the extension is installed, the chat says ACE's tools are missing and links to it. Your connection, work-folder tags and local settings are preserved. Your agency’s client records remain on the ACE service, and your saved files stay where they are.
 
 ## Review a translation
 
@@ -134,7 +143,7 @@ Long files are worked through in batches, and ACE saves progress after each one.
 
 Hosted work needs an installation token from your agency. Connect each computer once.
 
-1. In the chat, ask “Open ACE settings.” Settings open in the app's browser pane beside the chat. If the chat gives you a link instead, paste it into that pane's address bar; a link works once, within two minutes.
+1. In the chat, ask “Open ACE settings.” ACE settings appear in the chat. If the chat gives you a link instead, open it in the app's browser pane beside the chat; a link works once, within two minutes.
 2. Select **Connect this computer in your browser**. Your regular browser opens the sign-in page.
 3. Paste the token there, not in the chat, and select **Connect**. ACE checks the token with the service and saves it only if the service accepts it.
 4. **Quit and reopen Claude and ChatGPT**, both if both are open. The hosted tools appear after the restart.
@@ -163,7 +172,7 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 | `save_edits` | Saves each batch of edits on your computer and tracks which rows are done. | (used automatically) |
 | `apply_local` | Writes your approved edits into a separate delivery copy in the folder for this round. For SDLXLIFF and MQXLIFF you can request tracked changes. | “Apply my selections” |
 | `verify_local` | Checks the delivery against the original and the approved edits. | “Verify it” |
-| `open_dashboard` | Opens ACE settings beside the chat, to set your work-folder tags, connect this computer or change its token. | “Open ACE settings” |
+| `open_dashboard` | Opens ACE settings in the chat, where your chat app shows them, or beside it: connect this computer or change its token, set your work-folder tags, and see the agency's own fields and whether this computer may manage them. With a scorecard's ID, it opens that finished MQM scorecard again, from any chat, without changing it. | “Open ACE settings”, “Open scorecard” with its ID |
 | `save_diagnostics` | Saves a text file of ACE's recent errors to your Downloads folder for support. | “Save ACE diagnostics” |
 | `read_qa_report` | Matches memoQ, Xbench, QA Distiller or Verifika warnings to rows in a bilingual DOCX and lists warnings it cannot place. | “Go through the Xbench report for this file” |
 
@@ -179,6 +188,9 @@ Each client has one translation memory per language direction, ready from the st
 | `read_client` | Shows what ACE holds on a client: its contacts, e-mail domains and projects. | “What do we have on Acme?” |
 | `preview_client_change` | Shows what adding, replacing or retiring a client's contacts or e-mail domains would do. The chat may propose a change an e-mail shows, such as a new sender; nothing is recorded yet. | “Add the new sender to Acme's contacts” |
 | `change_client` | Records the change you approved after the preview, with your words. | “Yes, add her” |
+| `read_fields` | Shows the agency's own fields for clients, projects or jobs, such as a PO number or a requested deadline, and one client's, project's or job's values in them. Your workspace operator defines the fields in ACE settings, in the browser; on a computer your workspace administrator has allowed, they can also be added, renamed and retired in ACE settings in the chat. | “What PO number do we have for this job?” |
+| `preview_field_change` | Shows what filling or clearing those fields would do. The chat takes values from your words or an e-mail you show it, never guesses, and asks you about anything unclear, such as whether 1.250 means 1,250 or 1.25; nothing is recorded yet. | “Fill in the job's fields from this order e-mail” |
+| `change_fields` | Records the values you approved after the preview, with your words. | “Yes, record them” |
 | `gather_brief` | Brings the client's instructions, terms and translation memory matches into the job. A match from an imported TMX file is marked imported, never shown as approved. | (used automatically) |
 | `keep_for_client` | Keeps the verified delivery as the client's record of the job. | “Keep the delivery for the client” |
 | `approve_final` | Saves a kept delivery, or a compared reviewer return, to the client's translation memory. | “Approve these translations into the TM” |
@@ -199,11 +211,11 @@ Each client has one translation memory per language direction, ready from the st
 | `start_mqm_evaluation` | Starts an MQM quality evaluation of a bilingual file for a client. ACE registers the file, runs its own checks and gives the chat the scoring profile, the client's instructions to apply and the first batch of rows. If the client's instructions change during an evaluation, starting again opens a new evaluation under them. It never edits the file, approves anything or changes the translation memory. | “Evaluate this translation with MQM for Acme” |
 | `save_mqm_findings` | Saves the chat's findings for one batch of rows, clean rows included. ACE refuses a finding it can't verify against the file and says why. | (used automatically) |
 | `read_mqm_check_findings` | Reads the rest of a batch's check findings when there are too many for one reply. | (used automatically) |
-| `finish_mqm_evaluation` | Computes the score once every row is saved and opens the scorecard beside the chat. There you can set a pass threshold, run a second evaluation with another model, and save the scorecard as an Excel file. It goes into the job folder's ACE folder, under the tag you link to MQM evaluation, or beside the file. | “Finish the evaluation” |
+| `finish_mqm_evaluation` | Computes the score once every row is saved and opens the scorecard in the chat, where your chat app shows it, or beside it. There you can set a pass threshold, run a second evaluation with another model, which you confirm in your browser, and save the scorecard as an Excel file. It goes into the job folder's ACE folder, under the tag you link to MQM evaluation, or beside the file. | “Finish the evaluation” |
 
 ### Combining tools in one request
 
-One request can take several tools. The chat works through them in order, and stops to ask before anything that needs your approval: a new client, a preview of a glossary, translation memory or client record change, and applying edits to your file.
+One request can take several tools. The chat works through them in order, and stops to ask before anything that needs your approval: a new client, a preview of a glossary, translation memory, client record or field change, and applying edits to your file.
 
 | Ask, for example | What the chat does |
 |---|---|
@@ -217,6 +229,7 @@ One request can take several tools. The chat works through them in order, and st
 | “Continue the Acme file from where we stopped yesterday.” | `read_working_brief`, `gather_brief`, `read_local` from the first unfinished row |
 | “Score the German–Russian translation in Originals for Acme.” | `start_mqm_evaluation`, `read_local` and `save_mqm_findings` batch by batch, then `finish_mqm_evaluation` |
 | “Check my inbox for new requests and tell me which clients they come from and what we hold on them.” | the chat app's own mail integration (ACE doesn't read mail), then `find_client` and `read_client` for each, and `preview_client_change` for a new sender, recorded with `change_client` only once you approve |
+| “Here's the order e-mail for this job. Record its PO number, deadline and word count.” | `read_fields` for the job, then `preview_field_change` with the values the e-mail gives, and `change_fields` once you approve |
 | “ACE isn't responding. Save the diagnostics so I can send them to support.” | `save_diagnostics` |
 
 ## Your data
@@ -226,6 +239,7 @@ One request can take several tools. The chat works through them in order, and st
 - **Finding the client:** ACE sends the document's fingerprint, fingerprints of its source rows and the client name, if you gave one. The review continues if nothing matches.
 - **Finding a client from an email.** Your chat app reads the email. To identify the client, it sends ACE the sender’s address, the Reply-To address if different, and any supplied company name. This happens before a client is identified. ACE does not save the lookup details.
 - **Keeping contacts.** ACE saves contacts and email domains only after you approve the proposed changes. It keeps your confirmation and any supporting evidence supplied with the change.
+- **Custom fields.** ACE sends proposed values and any supporting evidence to the service for preview. A preview alone saves nothing. Once you approve a change, ACE keeps the values, your confirmation and any supporting evidence. Replaced and cleared values remain in the history. On request, your workspace operator erases a value and its earlier versions.
 - **Keeping a delivery:** with the client's send permission, ACE sends the source and target of every row, including unchanged rows, and records a receipt for the file you saved.
 - **Findings when keeping:** ACE reports all outstanding findings together. If an omission is intentional and the finding allows it, explain your decision in chat; one reply can cover several findings with the same reason. For a blocking finding, correct the row, apply and verify again, then ask to keep the corrected delivery.
 - **Approving into translation memory:** ACE reads the kept copy on your computer and records your exact words, the file fingerprint, and the source and final target of every unprotected row with text on both sides, including unchanged translations. The receipt reports how many pairs it imported. A later job for that client can then receive an approved translation when the source matches and the languages are compatible. After comparing a reviewer's return, you can say “Use this reviewed version for the client's translation memory”; earlier pairs for changed rows stay in the approval history.
@@ -245,7 +259,7 @@ How long the service keeps each kind of record: [retention schedule](https://ace
 **First, quit the chat app completely and open it again.** Use **Quit** from the app's menu; closing the window can leave the app running. This fixes most problems, especially after installing, updating or connecting.
 
 **The chat reads the bilingual file itself, or says it can't find ACE.**
-1. Check that **ace-translation** is installed and turned on: in Claude under **Customize → Plugins**, in ChatGPT under **Plugins → TilBridge ACE**.
+1. Check that **ace-translation** is installed and turned on: in Claude under **Customize → Plugins**, in ChatGPT under **Plugins → TilBridge ACE**. In Claude, also check that the **TilBridge ACE** extension is installed and turned on under **Settings → Extensions**; if it's missing, install it as in [Install](#claude), step 5.
 2. On the same page, check that the **Ace Translation Review** skill is turned on.
 3. Restart the app, then start a new chat with “Use ACE”, for example “Use ACE to review this translation.”
 
@@ -263,7 +277,7 @@ How long the service keeps each kind of record: [retention schedule](https://ace
 
 Most people never need this section.
 
-**The command-line connector** is inside either plugin ZIP on the [releases page](https://github.com/tilbridge/ace-connector/releases), in its `server` folder: `ace-connector` for macOS and `ace-connector.exe` for Windows. Use the ZIP from the same release as your installed plugin. Unzip it and open a terminal in the `server` folder.
+**The command-line connector** is inside **ace-openai.zip** on the [releases page](https://github.com/tilbridge/ace-connector/releases), in its `server` folder: `ace-connector` for macOS and `ace-connector.exe` for Windows. Use the ZIP from the same release as your installed plugin or extension. Unzip it and open a terminal in the `server` folder.
 
 | Task | macOS (Terminal) | Windows (PowerShell) |
 |---|---|---|
@@ -277,7 +291,7 @@ Most people never need this section.
 - macOS: `~/Library/Application Support/ACE/`
 - Windows: `%USERPROFILE%\.ace\`
 
-The connection itself is `installation.json` in that folder, readable by programs running as your user. Updating or reinstalling the plugin keeps everything there. To disconnect this computer, delete only `installation.json` and restart the apps. Your agency can also revoke a computer's connection centrally.
+The connection itself is `installation.json` in that folder, readable by programs running as your user. Updating or reinstalling the plugin or the extension keeps everything there. To disconnect this computer, delete only `installation.json` and restart the apps. Your agency can also revoke a computer's connection centrally.
 
 **Manual registration** (without the plugin):
 - Claude Code: put the executable on your PATH and run `claude mcp add --transport stdio ace -- ace-connector serve`.
