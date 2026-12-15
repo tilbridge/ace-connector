@@ -2,7 +2,7 @@
 
 Review, translate or post-edit bilingual Word and native XLIFF files in Claude or ChatGPT, then take a verified copy back to your CAT tool with only your approved changes. ACE keeps the original intact.
 
-- **Free, with no account:** review a bilingual file, apply your approved edits and verify the delivered copy. Your files stay on your computer.
+- **Free, with no account:** review a bilingual file, apply your approved edits and verify the delivered copy. Your files stay on your computer unless you ask ACE to send a verified delivery to a site you allowed.
 - **With a connection from your agency:** ACE also keeps each client's instructions, terminology and approved translations, and brings them into every new job for that client.
 
 ACE is one plugin, **ace-translation** (shown as **TilBridge ACE**), for macOS and Windows in both apps. In Claude, the plugin comes with the **TilBridge ACE** desktop extension, which runs ACE and shows ACE settings in the chat.
@@ -32,7 +32,7 @@ Tell the chat which you want. You can accept or reject tracked edits in Studio o
 - **memoQ row eligibility.** Direct and tracked edits are available for **Not started**, **Pre-translated**, **Edited** and **Rejected** segments. You must explicitly approve edits to **Translator confirmed** and **Reviewer 1 confirmed** segments. **Reviewer 2 confirmed** segments and rows with range annotations are read-only. The target field must exist, even if empty. Keep inline tags in order.
 - **TilBridge XLIFF.** You can edit **Draft** and **Confirmed** segments. Editing a confirmed segment requires your explicit approval. **Untranslated** segments are read-only.
 
-External QA reports work with bilingual DOCX files only.
+You can review external QA reports with any of these files. ACE places a warning on a row only when the document, segment number and source text all match, and lists the rest for you to check. Phrase MXLIFF has no segment numbers, so its warnings are always listed without a row.
 
 ## Before you start
 
@@ -166,15 +166,17 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 
 | Tool | What it does | Ask, for example |
 |---|---|---|
+| `download_file` | Downloads one supported bilingual file from an allowed HTTPS address into an existing folder. Keeps any different file already there. | “Download the bilingual file to this folder” |
+| `upload_delivery` | Sends the verified delivery to an allowed HTTPS address. | “Send this verified copy back for review” |
 | `read_local` | Reads languages, segments, tags and statuses from a supported bilingual file, page by page. | “Review this translation” |
 | `save_working_brief` | Saves the chat's working notes for this file: what to translate or leave, terms and their basis, style and open points. | (used automatically) |
 | `read_working_brief` | Reads those notes back after a break, in a long conversation or in the other app. | “Continue the review” |
 | `save_edits` | Saves each batch of edits on your computer and tracks which rows are done. | (used automatically) |
 | `apply_local` | Writes your approved edits into a separate delivery copy in the folder for this round. For SDLXLIFF and MQXLIFF you can request tracked changes. | “Apply my selections” |
 | `verify_local` | Checks the delivery against the original and the approved edits. | “Verify it” |
-| `open_dashboard` | Opens ACE settings in the chat, where your chat app shows them, or beside it: connect this computer or change its token, set your work-folder tags, and see the agency's own fields and whether this computer may manage them. With a scorecard's ID, it opens that finished MQM scorecard again, from any chat, without changing it. | “Open ACE settings”, “Open scorecard” with its ID |
+| `open_dashboard` | Opens ACE settings in the chat, where your chat app shows them, or beside it: connect this computer or change its token, set your work-folder tags, and see the agency's own fields and whether this computer may manage them. For file transfers, add or remove allowed addresses in your regular browser without signing in. With a scorecard's ID, it opens that finished MQM scorecard again, from any chat, without changing it. | “Open ACE settings”, “Open scorecard” with its ID |
 | `save_diagnostics` | Saves a text file of ACE's recent errors to your Downloads folder for support. | “Save ACE diagnostics” |
-| `read_qa_report` | Matches memoQ, Xbench, QA Distiller or Verifika warnings to rows in a bilingual DOCX and lists warnings it cannot place. | “Go through the Xbench report for this file” |
+| `read_qa_report` | Matches memoQ, Xbench, QA Distiller or Verifika warnings to rows in the bilingual file and lists warnings it cannot place. | “Go through the Xbench report for this file” |
 
 ### Hosted tools, with a connection
 
@@ -234,7 +236,9 @@ One request can take several tools. The chat works through them in order, and st
 
 ## Your data
 
-- **Your bilingual files stay on your computer.** ACE reads and writes them locally.
+- **Your bilingual files stay on your computer unless you ask ACE to send one.** ACE reads and edits them locally. It can send only a delivery it has verified, and only to a site you allowed. Your chat app sees the transfer link. Treat it like a password.
+- **You choose the sites.** No site is allowed initially. Ask to open ACE settings, then open the connection page in your regular browser. Under **File transfers**, add the exact HTTPS site address, including any special port. Leave out the file path and private code. You can remove a site here without signing in. Each site you allow can be used for both downloads and uploads across all clients on this computer.
+- **Only verified deliveries can be uploaded.** Use an edited bilingual Word, SDLXLIFF or MQXLIFF file verified on this computer. Unchanged copies, MXLIFF and Smartcat or TilBridge XLIFF deliveries are ineligible. The transfer limit is 25 MiB. If the connection breaks during upload, check with the receiving service before trying again. Acceptance means the service received the copy. It may still need your approval to apply the edits.
 - **Your chat provider** (Anthropic or OpenAI) receives what appears in the chat, as with any conversation.
 - **Finding the client:** ACE sends the document's fingerprint, fingerprints of its source rows and the client name, if you gave one. The review continues if nothing matches.
 - **Finding a client from an email.** Your chat app reads the email. To identify the client, it sends ACE the sender’s address, the Reply-To address if different, and any supplied company name. This happens before a client is identified. ACE does not save the lookup details.
