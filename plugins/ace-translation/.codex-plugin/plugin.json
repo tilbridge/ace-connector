@@ -1,0 +1,42 @@
+{
+  "name": "ace-translation",
+  "version": "0.2.16",
+  "description": "Review a bilingual translation in a shared job folder with ACE.",
+  "license": "LicenseRef-TilBridge-ACE",
+  "author": {
+    "name": "TilBridge",
+    "url": "https://tilbridge.kz"
+  },
+  "homepage": "https://tilbridge.kz/ace/",
+  "keywords": [
+    "translation",
+    "review",
+    "bilingual",
+    "docx",
+    "memoq",
+    "trados",
+    "phrase"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "TilBridge ACE",
+    "shortDescription": "Review bilingual translations",
+    "longDescription": "Review, translate and post-edit bilingual Word exports, Trados SDLXLIFF and memoQ MQXLIFF in a shared job folder. ACE writes a separate copy and checks it against the original and your approved edits. With an installation token from your agency, ACE adds client knowledge, terminology and translation memory.",
+    "developerName": "TilBridge",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://tilbridge.kz/ace/",
+    "defaultPrompt": [
+      "Review this translation",
+      "Post-edit the Kazakh",
+      "Open ACE settings"
+    ],
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
+}
