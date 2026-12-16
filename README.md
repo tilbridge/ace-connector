@@ -2,7 +2,7 @@
 
 Review, translate or post-edit bilingual Word and native XLIFF files in Claude or ChatGPT, then take a verified copy back to your CAT tool with only your approved changes. ACE keeps the original intact.
 
-- **Free, with no account:** review a bilingual file, apply your approved edits and verify the delivered copy. Your files stay on your computer unless you ask ACE to send a verified delivery to a site you allowed.
+- **Free, with no account:** review a bilingual file, apply your approved edits and verify the delivered copy. Your files stay on your computer unless you ask ACE to send a verified delivery.
 - **With a connection from your agency:** ACE also keeps each client's instructions, terminology and approved translations, and brings them into every new job for that client.
 
 ACE is one plugin, **ace-translation** (shown as **TilBridge ACE**), for macOS and Windows in both apps. In Claude, the plugin comes with the **TilBridge ACE** desktop extension, which runs ACE and shows ACE settings in the chat.
@@ -166,21 +166,21 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 
 | Tool | What it does | Ask, for example |
 |---|---|---|
-| `download_file` | Downloads one supported bilingual file from an allowed HTTPS address into an existing folder. Keeps any different file already there. | “Download the bilingual file to this folder” |
-| `upload_delivery` | Sends the verified delivery to an allowed HTTPS address. | “Send this verified copy back for review” |
+| `download_file` | Downloads one supported bilingual file from an HTTPS link into an existing folder. Keeps any different file already there. | “Download the bilingual file to this folder” |
+| `upload_delivery` | Sends the verified delivery to an HTTPS upload link. | “Send this verified copy back for review” |
 | `read_local` | Reads languages, segments, tags and statuses from a supported bilingual file, page by page. | “Review this translation” |
 | `save_working_brief` | Saves the chat's working notes for this file: what to translate or leave, terms and their basis, style and open points. | (used automatically) |
 | `read_working_brief` | Reads those notes back after a break, in a long conversation or in the other app. | “Continue the review” |
 | `save_edits` | Saves each batch of edits on your computer and tracks which rows are done. | (used automatically) |
 | `apply_local` | Writes your approved edits into a separate delivery copy in the folder for this round. For SDLXLIFF and MQXLIFF you can request tracked changes. | “Apply my selections” |
 | `verify_local` | Checks the delivery against the original and the approved edits. | “Verify it” |
-| `open_dashboard` | Opens ACE settings in the chat, where your chat app shows them, or beside it: connect this computer or change its token, set your work-folder tags, and see the agency's own fields and whether this computer may manage them. For file transfers, add or remove allowed addresses in your regular browser without signing in. With a scorecard's ID, it opens that finished MQM scorecard again, from any chat, without changing it. | “Open ACE settings”, “Open scorecard” with its ID |
+| `open_dashboard` | Opens ACE settings in the chat, where your chat app shows them, or beside it: connect this computer or change its token, set your work-folder tags, and see the agency's own fields and whether this computer may manage them. With a scorecard's ID, it opens that finished MQM scorecard again, from any chat, without changing it. | “Open ACE settings”, “Open scorecard” with its ID |
 | `save_diagnostics` | Saves a text file of ACE's recent errors to your Downloads folder for support. | “Save ACE diagnostics” |
 | `read_qa_report` | Matches memoQ, Xbench, QA Distiller or Verifika warnings to rows in the bilingual file and lists warnings it cannot place. | “Go through the Xbench report for this file” |
 
 ### Hosted tools, with a connection
 
-Each client has one translation memory per language direction, ready from the start: there is nothing to create. It fills when you approve a delivery or a reviewer's return (`approve_final`) and when you import a TMX file (`preview_tm_import`, then `import_tm`). Glossaries are different: you create each one, with `preview_glossary_change` and `change_glossary`.
+Each client has one translation memory per language direction, ready from the start: there is nothing to create. It fills when you ask to save something to it, a pair, a bilingual file, a delivery or a reviewer's return (`approve_final`), and when you import a TMX file (`preview_tm_import`, then `import_tm`). Glossaries are different: you create each one, with `preview_glossary_change` and `change_glossary`.
 
 | Tool | What it does | Ask, for example |
 |---|---|---|
@@ -195,7 +195,7 @@ Each client has one translation memory per language direction, ready from the st
 | `change_fields` | Records the values you approved after the preview, with your words. | “Yes, record them” |
 | `gather_brief` | Brings the client's instructions, terms and translation memory matches into the job. A match from an imported TMX file is marked imported, never shown as approved. | (used automatically) |
 | `keep_for_client` | Keeps the verified delivery as the client's record of the job. | “Keep the delivery for the client” |
-| `approve_final` | Saves a kept delivery, or a compared reviewer return, to the client's translation memory. | “Approve these translations into the TM” |
+| `approve_final` | Saves translations to the client's translation memory: pairs you give in the chat, a bilingual file or some of its rows, locked ones included, a kept delivery, or a compared reviewer return. If the memory has a different translation for the same source, it asks whether to replace it or keep both. | “Save this file to Acme's TM” or “Here's the updated file, update the TM” |
 | `compare_revision` | Compares a reviewer's return with your delivery in the same format. For SDLXLIFF and MQXLIFF, resolve pending changes in the original editor first. For Phrase DOCX, accept or reject tracked changes in Word first. | “Compare the reviewer's return” |
 | `save_knowledge` | Remembers a client instruction you confirm, for every later job of the client, or only of the job's project if you say so. The agency's own instructions for a whole language are set by its workspace operator with `ace-connector guidance`. | “Remember: Acme always writes ‘e-mail’” |
 | `retire_knowledge` | Stops using one of the client's instructions. | “Stop applying the e-mail rule” |
@@ -205,7 +205,7 @@ Each client has one translation memory per language direction, ready from the st
 | `correct_tm` | Applies the correction you approved after the preview. | “Yes, apply it except the second one” |
 | `preview_tm_import` | Uploads a TMX file of finished translations for one client and language direction and holds its pairs aside, unused, until you approve the import. It shows what the file holds: pairs, repeats, units it can't use and why, a few samples, and how many pairs the client's translation memory already has. ACE reads the file on this computer. A large file takes several calls, and the chat continues on its own. | “Add Acme-TM.tmx to Acme's German–Russian memory” |
 | `import_tm` | Adds the uploaded file to the client's translation memory after you approve the preview. Its matches are marked imported. | “Yes, import it” |
-| `withdraw_tm_import` | Stops using every pair of a TMX import, corrected ones included. | “Stop using the Acme TMX import” |
+| `withdraw_tm_import` | Stops using every pair of a TMX import, corrected ones included. It also undoes a file or pairs you saved with `approve_final`, and brings back what they replaced. | “Stop using the Acme TMX import” |
 | `create_project` | Creates a project for a client, so jobs and glossaries can be filed under it. | “Create the App project for Acme” |
 | `preview_glossary_change` | Shows what creating a glossary or changing one would do: terms added, changed, retired or rejected, and where it applies. Terms can be typed in the chat or read from a file. ACE reads a CSV or TSV file on this computer cell by cell; the chat converts other formats itself and tells you so, and its preview shows a sample. For a large or important glossary, save it as CSV first. | “Create a German–Russian glossary for Acme with these terms” or “Import this glossary for Acme's App project” |
 | `change_glossary` | Creates or changes the glossary as you approved after the preview. | “Yes, import it” |
@@ -236,8 +236,8 @@ One request can take several tools. The chat works through them in order, and st
 
 ## Your data
 
-- **Your bilingual files stay on your computer unless you ask ACE to send one.** ACE reads and edits them locally. It can send only a delivery it has verified, and only to a site you allowed. Your chat app sees the transfer link. Treat it like a password.
-- **You choose the sites.** No site is allowed initially. Ask to open ACE settings, then open the connection page in your regular browser. Under **File transfers**, add the exact HTTPS site address, including any special port. Leave out the file path and private code. You can remove a site here without signing in. Each site you allow can be used for both downloads and uploads across all clients on this computer.
+- **Your bilingual files stay on your computer unless you ask ACE to send one.** ACE reads and edits them locally. It can send only a delivery it has verified. Your chat app sees the transfer link. Treat it like a password.
+- **Your chat app controls transfers.** ACE has no list of sites to set up. Your chat app's permissions for `download_file` and `upload_delivery` decide whether each transfer runs. If you allow uploads without asking each time, your chat app chooses the destination.
 - **Only verified deliveries can be uploaded.** Use an edited bilingual Word, SDLXLIFF or MQXLIFF file verified on this computer. Unchanged copies, MXLIFF and Smartcat or TilBridge XLIFF deliveries are ineligible. The transfer limit is 25 MiB. If the connection breaks during upload, check with the receiving service before trying again. Acceptance means the service received the copy. It may still need your approval to apply the edits.
 - **Browser control bypasses connection limits.** The permissions you give a TMS connection limit only that connection. A chat app that can control a browser where you're signed in can do anything you can do there, and the TMS may record it as your work. If your chat app allows it, block browser control for your TMS.
 - **Your chat provider** (Anthropic or OpenAI) receives what appears in the chat, as with any conversation.

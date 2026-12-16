@@ -5,7 +5,7 @@ description: Use ACE for requests such as “Review this translation”, “Tran
 
 # Review a bilingual translation
 
-ACE reads, keeps and writes the bilingual file in batches, so a file of any size goes through the same loop. Every step has a tool: never unpack the DOCX or write a script to read or change it.
+ACE reads, keeps and writes the bilingual file in batches, so a file of any size goes through the same loop. Use its tools for the formats and steps they cover, because they check every edit and verify the delivery. Write your own script whenever the job needs something they don't do, such as reading a scanned PDF, OCR, video frames, an unusual layout or an unexpected format, or an edit ACE can't write. Work on a copy, keep the original and ACE's delivery as they are, and compare the result with the original. Change a locked row only if the person asks. Tell the person what the script changed and that ACE hasn't verified that file.
 
 1. Look in the shared job folder and its subfolders. Identify the current bilingual DOCX, SDLXLIFF, MQXLIFF, MXLIFF or XLIFF from Smartcat or TilBridge and everything supplied with it. If several documents could be the current job, ask which to use. A single clear match needs no filename from the person.
    If the person names a job in a connected system, such as a TMS, find and export it with that system's own tools, then save it with `download_file`. Choose bilingual Word if offered. If those tools are missing or can't export, say what's missing and ask before using the browser.
