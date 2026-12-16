@@ -1,6 +1,6 @@
 {
   "name": "ace-translation",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Review a bilingual translation in a shared job folder with ACE.",
   "license": "LicenseRef-TilBridge-ACE",
   "author": {
