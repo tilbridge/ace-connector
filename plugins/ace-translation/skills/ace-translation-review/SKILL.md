@@ -1,11 +1,15 @@
 ---
 name: ace-translation-review
-description: Use ACE for requests such as “Review this translation”, “Translate this”, or “Post-edit the Kazakh” when a shared job folder contains a bilingual Word export from memoQ, Trados, TilBridge or Phrase, or a native Trados SDLXLIFF, memoQ MQXLIFF, Phrase MXLIFF or XLIFF from Smartcat or TilBridge (.xlf, .xliff).
+description: Use ACE for requests such as “Review this translation”, “Translate this”, or “Post-edit the Kazakh”. Also use ACE for read-only requests to check a term, investigate a QA or MQM finding, or find the same problem elsewhere in a file or across an order. Use this skill when a shared job folder contains a bilingual Word export from memoQ, Trados, TilBridge or Phrase, or a native Trados SDLXLIFF, memoQ MQXLIFF, Phrase MXLIFF or XLIFF from Smartcat or TilBridge (.xlf, .xliff).
 ---
 
 # Review a bilingual translation
 
 ACE reads, keeps and writes the bilingual file in batches, so a file of any size goes through the same loop. Use its tools for the formats and steps they cover, because they check every edit and verify the delivery. Write your own script whenever the job needs something they don't do, such as reading a scanned PDF, OCR, video frames, an unusual layout or an unexpected format, or an edit ACE can't write. Work on a copy, keep the original and ACE's delivery as they are, and compare the result with the original. Change a locked row only if the person asks. Tell the person what the script changed and that ACE hasn't verified that file.
+
+**Read-only investigations.** Scripts can find candidates across files. Before reporting a finding, verify its source, current target and status with `read_local`. In tracked memoQ files, ACE excludes deleted wording. For each file, read the first page with `file` and `row_format: "compact"`, omitting `from_row`. Keep its `document_sha256`. Reuse rows already returned. To jump to another row, repeat the compact read with that digest and `from_row` set to the one-based ACE row number. Check the source to confirm the location. If verification fails, say which rows remain unverified.
+
+Count each document and row once across originals and delivery copies. Separate the starting example from additional findings. Report only observed occurrences. A pre-translation status alone cannot identify the translation’s origin. For findings only, stop after reporting.
 
 1. Look in the shared job folder and its subfolders. Identify the current bilingual DOCX, SDLXLIFF, MQXLIFF, MXLIFF or XLIFF from Smartcat or TilBridge and everything supplied with it. If several documents could be the current job, ask which to use. A single clear match needs no filename from the person.
    If the person names a job in a connected system, such as a TMS, find and export it with that system's own tools, then save it with `download_file`. Choose bilingual Word if offered. If those tools are missing or can't export, say what's missing and ask before using the browser.
