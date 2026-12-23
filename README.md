@@ -146,7 +146,7 @@ Hosted work needs an installation token from your agency. Connect each computer 
 1. In the chat, ask “Open ACE settings.” ACE settings appear in the chat. If the chat gives you a link instead, open it in the app's browser pane beside the chat; a link works once, within two minutes.
 2. Select **Connect this computer in your browser**. Your regular browser opens the sign-in page.
 3. Paste the token there, not in the chat, and select **Connect**. ACE checks the token with the service and saves it only if the service accepts it.
-4. **Quit and reopen Claude and ChatGPT**, both if both are open. The hosted tools appear after the restart.
+4. **Quit and reopen Claude and ChatGPT**, both if both are open, then **start a new chat**. The hosted tools appear there; a chat you started before connecting may not show them.
 
 Claude and ChatGPT on the same computer and user account share one connection: connecting in one app connects the other.
 
@@ -179,6 +179,7 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 | `open_dashboard` | Opens ACE settings in the chat, where your chat app shows them, or beside it: connect this computer or change its token, set your work-folder tags, and see the agency's own fields and whether this computer may manage them. With a scorecard's ID, it opens that finished MQM scorecard again, from any chat, without changing it. | “Open ACE settings”, “Open scorecard” with its ID |
 | `save_diagnostics` | Saves a text file of ACE's recent errors to your Downloads folder for support. | “Save ACE diagnostics” |
 | `read_qa_report` | Matches memoQ, Xbench, QA Distiller or Verifika warnings to rows in the bilingual file and lists warnings it cannot place. For a finished file, the chat can check only the rows with warnings. | “The QA report and the pre-final file are ready for final review and delivery” |
+| `compare_local` | Compares a copy that was edited outside ACE, such as by a script, with its original. Lists the changed rows, and marks those that need your approval or that ACE can't write. Changes neither file. Once you approve, `apply_local` writes those changes into a delivery made from the original. | “Check what your script changed, then deliver it” |
 | `inspect_tmx` | Checks a local TMX for the requested language pair before you choose a client. Shows usable units including repeats, skipped units, document coverage and examples. Nothing is uploaded to ACE. | “Inspect 1.tmx for US English to Kazakh” |
 
 ### Hosted tools, with a connection
@@ -242,6 +243,8 @@ One request can take several tools. The chat works through them in order, and st
 ## Your data
 
 - **Your bilingual files stay on your computer unless you ask ACE to send one.** ACE reads and edits them locally. It can send only a delivery it has verified. Your chat app sees the transfer link. Treat it like a password.
+- **Names in your files.** Where a file records who made a change, such as a tracked change or the last editor, ACE writes your agency's name once this computer is connected. Your workspace operator sets that name. If it isn't available, ACE writes your account name on this computer. When it writes a name, it tells the chat which one. It never writes its own name or an AI's.
+- **Getting your agency's name.** When you connect or open ACE settings, the service sends your agency's name and ACE keeps it on this computer. If a connected computer has no saved name, ACE asks the service before it saves a delivery. That request contains nothing about your files, and a failed one doesn't stop the delivery. A computer that isn't connected never asks.
 - **Your chat app controls transfers.** ACE has no list of sites to set up. Your chat app's permissions for `download_file` and `upload_delivery` decide whether each transfer runs. If you allow uploads without asking each time, your chat app chooses the destination.
 - **Only verified deliveries can be uploaded.** Use an edited bilingual Word, SDLXLIFF or MQXLIFF file verified on this computer. Unchanged copies, MXLIFF and Smartcat or TilBridge XLIFF deliveries are ineligible. The transfer limit is 25 MiB. If the connection breaks during upload, check with the receiving service before trying again. Acceptance means the service received the copy. It may still need your approval to apply the edits.
 - **Browser control bypasses connection limits.** The permissions you give a TMS connection limit only that connection. A chat app that can control a browser where you're signed in can do anything you can do there, and the TMS may record it as your work. If your chat app allows it, block browser control for your TMS.
@@ -277,7 +280,7 @@ How long the service keeps each kind of record: [retention schedule](https://ace
 
 **ACE settings don't open, or the page says the link expired.** Ask “Open ACE settings” again. Each link works once, within two minutes.
 
-**The hosted tools are missing after connecting.** Quit and reopen Claude and ChatGPT, both if both were open.
+**The hosted tools are missing after connecting.** Quit and reopen Claude and ChatGPT, both if both were open, then start a new chat. A chat you started before connecting may keep its old list of tools.
 
 **A hosted tool says ACE can't be reached.** The service may be briefly unavailable, and the free tools keep working. Try again later. If the chat says this computer's connection was refused, ask “Open ACE settings” and connect again with a current token from your agency.
 
