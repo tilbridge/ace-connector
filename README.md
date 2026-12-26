@@ -29,7 +29,7 @@ Tell the chat which you want. You can accept or reject tracked edits in Studio o
 
 - **Trados SDLXLIFF.** Rows with pending target changes are read-only. You can edit other eligible rows. Before comparing a reviewer's return, resolve all pending changes in Studio. Tracked edits are available for unconfirmed, **Translated** and **Translation Rejected** segments, and inline tags stay in place. In an empty target, ACE can add the source tags with a direct edit only. It reports rows where source and target tags differ, but filled targets need Studio for tag repairs. **Translation Approved** and **Sign-off Rejected** segments accept direct edits only. You must explicitly approve edits to **Translated** and **Translation Approved** segments. Open a tracked delivery in Studio and check the changes before you send it.
 - **memoQ MQXLIFF.** Rows with pending target changes are read-only. You can edit other eligible rows. Before comparing a reviewer's return, resolve all pending changes in memoQ. Source revisions and nested revisions require memoQ.
-- **memoQ row eligibility.** Direct and tracked edits are available for **Not started**, **Pre-translated**, **Machine-translated**, **Edited** and **Rejected** segments. You must explicitly approve edits to **Translator confirmed** and **Reviewer 1 confirmed** segments. **Reviewer 2 confirmed** segments and rows with range annotations are read-only. The target field must exist, even if empty. Ordinary edits keep target tags in order. ACE can restore missing source tags in empty or populated targets. Removing unmatched target codes requires your explicit approval for the affected rows. Check reimport in memoQ before delivery when ACE has moved or restored tags.
+- **memoQ row eligibility.** Direct and tracked edits are available for **Not started**, **Pre-translated**, **Machine-translated**, **Edited** and **Rejected** segments. You must explicitly approve edits to **Translator confirmed** and **Reviewer 1 confirmed** segments. **Reviewer 2 confirmed** segments and rows with range annotations are read-only. The target field must exist, even if empty. Ordinary edits keep target tags in order. ACE can restore missing source tags in empty or populated targets. A direct edit that removes target codes the source lacks requires your explicit approval for the affected rows. With tracked changes, ACE lists those rows, and you can reject the change in memoQ. Check reimport in memoQ before delivery when ACE has moved or restored tags.
 - **TilBridge XLIFF.** You can edit **Draft** and **Confirmed** segments. Editing a confirmed segment requires your explicit approval. **Untranslated** segments are read-only.
 
 You can review external QA reports with any of these files. ACE places a warning on a row only when the document, segment number and source text all match, and lists the rest for you to check. Phrase MXLIFF has no segment numbers, so its warnings are always listed without a row.
@@ -170,7 +170,7 @@ You don't call tools yourself: ask in plain words and the chat chooses the tool.
 |---|---|---|
 | `download_file` | Downloads one supported bilingual file from an HTTPS link into an existing folder. Keeps any different file already there. | “Download the bilingual file to this folder” |
 | `upload_delivery` | Sends the verified delivery to an HTTPS upload link. | “Send this verified copy back for review” |
-| `read_local` | Reads languages, segments, tags and statuses from a supported bilingual file, page by page. | “Review this translation” |
+| `read_local` | Reads languages, segments, tags and statuses from a supported bilingual file, page by page. For SDLXLIFF, it also shows comments and where each translation came from. | “Review this translation” |
 | `save_working_brief` | Saves the chat's working notes for this file: what to translate or leave, terms and their basis, style and open points. | (used automatically) |
 | `read_working_brief` | Reads those notes back after a break, in a long conversation or in the other app. | “Continue the review” |
 | `save_edits` | Saves each batch of edits on your computer and tracks which rows are done. | (used automatically) |
@@ -249,7 +249,7 @@ One request can take several tools. The chat works through them in order, and st
 - **Only verified deliveries can be uploaded.** Use an edited bilingual Word, SDLXLIFF or MQXLIFF file verified on this computer. Unchanged copies, MXLIFF and Smartcat or TilBridge XLIFF deliveries are ineligible. The transfer limit is 25 MiB. If the connection breaks during upload, check with the receiving service before trying again. Acceptance means the service received the copy. It may still need your approval to apply the edits.
 - **Browser control bypasses connection limits.** The permissions you give a TMS connection limit only that connection. A chat app that can control a browser where you're signed in can do anything you can do there, and the TMS may record it as your work. If your chat app allows it, block browser control for your TMS.
 - **Your chat provider** (Anthropic or OpenAI) receives what appears in the chat, as with any conversation.
-- **Finding the client:** ACE sends the document's fingerprint, fingerprints of its source rows and the client name, if you gave one. The review continues if nothing matches.
+- **Finding the client:** ACE sends the document's fingerprint, fingerprints of its source rows and the client or project name, if you gave one. If only similar client names match, the chat asks you which is right. The review continues if nothing matches.
 - **Finding a client from an email.** Your chat app reads the email. To identify the client, it sends ACE the sender’s address, the Reply-To address if different, and any supplied company name. This happens before a client is identified. ACE does not save the lookup details.
 - **Keeping contacts.** ACE saves contacts and email domains only after you approve the proposed changes. It keeps your confirmation and any supporting evidence supplied with the change.
 - **Custom fields.** ACE sends proposed values and any supporting evidence to the service for preview. A preview alone saves nothing. Once you approve a change, ACE keeps the values, your confirmation and any supporting evidence. Replaced and cleared values remain in the history. On request, your workspace operator erases a value and its earlier versions.
@@ -300,7 +300,7 @@ Most people never need this section.
 
 `--send` permits sending that client's job data to ACE; `--show` permits showing their guidance in chat. Use `false` to withdraw either. The client ID comes from the chat when the client is created or found.
 
-**Where ACE keeps its files.** The connection, jobs, permissions, delivery records and saved progress are in:
+**Where ACE keeps its files.** The connection, jobs, permissions, delivery records with the edits they were made from, and saved progress are in:
 - macOS: `~/Library/Application Support/ACE/`
 - Windows: `%USERPROFILE%\.ace\`
 
